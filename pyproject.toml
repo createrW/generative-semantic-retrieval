@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genrec"
+version = "0.1.0"
+description = "Reliability-gated multimodal Semantic-ID generative recall"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "transformers>=4.49",
+    "accelerate>=1.0",
+    "peft>=0.13",
+    "tokenizers",
+    "huggingface_hub",
+    "safetensors",
+    "sentencepiece",
+    "protobuf",
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "pillow",
+    "aiohttp",
+    "tqdm",
+    "omegaconf",
+    "pyyaml",
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
+    "pydantic>=2",
+    "matplotlib",
+    "markdown",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib -m 'not slow and not gpu and not network'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "slow: long-running test",
+    "gpu: needs a CUDA device",
+    "network: needs network access or a populated Hugging Face cache",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# diagram and chart layout code: long label strings, layout temporaries, pairwise zips
+"scripts/docs/*" = ["E501", "F841", "B007", "B905"]
+# Colab tooling: long argv/shell one-liners and status strings
+"scripts/colab/*" = ["E501"]
+"tests/colab/*" = ["E501"]

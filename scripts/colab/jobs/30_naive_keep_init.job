@@ -1,0 +1,5 @@
+# The "before" baseline: naive full SFT, no warm-up, filler embedding rows kept.
+RUN=naive_keep_init
+CONFIG=configs/sft_naive_keep_init.yaml
+EVAL_SPLITS=val test
+SELECT_CHECKPOINT=epochs

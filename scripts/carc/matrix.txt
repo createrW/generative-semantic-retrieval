@@ -1,0 +1,26 @@
+# Experiment matrix of the CARC sweep: one row per job-array index (blank lines / comments ignored).
+#
+#   <run>  <splits>  <effective batch>  <config>  [key=value overrides ...]
+#
+# run              directory name under outputs/sft/ and outputs/candidates/ (same names as scripts/colab/jobs/)
+# splits           val       : validation only (sensitivity runs; they never touch test)
+#                  val,test  : validation and test (the pre-registered final recipe, its replicate,
+#                              the baselines and the ablations)
+# effective batch  rows per optimizer step; the job derives the accumulation from its micro-batch
+# overrides        every row keeps the weights of every epoch of its LAST stage (save_every_epoch):
+#                  the reported checkpoint is selected on the full validation split, and the fixed
+#                  recipe (last epoch) is reported next to it (.trellis/spec/ml/evaluation-protocol.md)
+#
+# Test discipline: lr 1e-4 is the final recipe, fixed before any Qwen result existed. The learning-rate
+# rows are a sensitivity analysis on validation. Baselines and ablations are not selected among.
+warmup_full               val,test  256  configs/sft_warmup_full.yaml         stages.1.save_every_epoch=true                       # 0 final recipe (lr 1e-4)
+warmup_full_lr5e-5        val       256  configs/sft_warmup_full.yaml         stages.1.save_every_epoch=true stages.1.lr=5.0e-5    # 1 lr sensitivity
+warmup_full_lr2e-4        val       256  configs/sft_warmup_full.yaml         stages.1.save_every_epoch=true stages.1.lr=2.0e-4    # 2 lr sensitivity
+warmup_full_lr3e-4_bs512  val       512  configs/sft_warmup_full.yaml         stages.1.save_every_epoch=true stages.1.lr=3.0e-4    # 3 MiniOneRec-like (lr and batch change together)
+ablation_no_warmup        val,test  256  configs/sft_ablation_no_warmup.yaml  stages.0.save_every_epoch=true                       # 4 no warm-up stage, gaussian init
+naive_keep_init           val,test  256  configs/sft_naive_keep_init.yaml     stages.0.save_every_epoch=true                       # 5 naive full SFT, filler rows kept
+baseline_lora             val,test  256  configs/sft_baseline_lora.yaml       +stages.0.save_every_epoch=true                      # 6 LoRA, frozen embeddings, filler rows kept
+warmup_only               val,test  256  configs/sft_warmup_only.yaml         +stages.0.save_every_epoch=true                      # 7 embedding warm-up only (4 epochs)
+warmup_full_seed43        val,test  256  configs/sft_warmup_full.yaml         stages.1.save_every_epoch=true seed=43               # 8 seed replicate of the final recipe
+naive_keep_init_ep6       val       256  configs/sft_naive_keep_init.yaml     stages.0.save_every_epoch=true stages.0.epochs=6     # 9 longer naive baseline, validation only (c14, 2026-12-04)
+naive_keep_init_ep8       val       256  configs/sft_naive_keep_init.yaml     stages.0.save_every_epoch=true stages.0.epochs=8     # 10 longer naive baseline, validation only (c14, 2026-12-04)

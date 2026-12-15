@@ -1,0 +1,5 @@
+# Baseline: LoRA with frozen embeddings.
+RUN=baseline_lora
+CONFIG=configs/sft_baseline_lora.yaml
+EVAL_SPLITS=val test
+SELECT_CHECKPOINT=epochs

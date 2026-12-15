@@ -1,0 +1,26 @@
+seed: 42
+data_dir: data
+output_dir: outputs
+dataset:
+  repo_id: McAuley-Lab/Amazon-Reviews-2023
+  category: Industrial_and_Scientific
+  ratings_file: benchmark/5core/rating_only/Industrial_and_Scientific.csv
+  meta_file: raw/meta_categories/meta_Industrial_and_Scientific.jsonl
+  official_split_files:
+    - benchmark/5core/last_out/Industrial_and_Scientific.train.csv
+    - benchmark/5core/last_out/Industrial_and_Scientific.valid.csv
+    - benchmark/5core/last_out/Industrial_and_Scientific.test.csv
+preprocess:
+  drop_items_without_title: true
+  min_seq_len: 4
+  max_history: 20            # only used for the n_train_samples sanity number
+  text_max_chars: 600
+images:
+  max_side: 448
+  jpeg_quality: 90
+  concurrency: 24
+  timeout_s: 30
+  retries: 3
+  backoff_s: 1.5
+  user_agent: "Mozilla/5.0 (research data loader)"
+  limit: null                # sample size for a smoke test (seeded random subset); null = all items

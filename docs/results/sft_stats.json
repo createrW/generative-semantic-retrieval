@@ -1,0 +1,129 @@
+{
+  "config": {
+    "data": {
+      "max_history": 20,
+      "max_train_samples": null,
+      "num_workers": 4,
+      "prompt_style": "plain"
+    },
+    "data_dir": "data",
+    "diagnose": {
+      "batch_size": 64,
+      "max_samples": 5000,
+      "model_dir": "outputs/sft/warmup_full/last",
+      "out_dir": "outputs/sft/warmup_full/diagnostics",
+      "split": "val"
+    },
+    "model": {
+      "gradient_checkpointing": false,
+      "name": "Qwen/Qwen2.5-1.5B",
+      "sid_init": "gaussian",
+      "tiny": false
+    },
+    "output_dir": "outputs/sft/warmup_full",
+    "resume": true,
+    "seed": 42,
+    "stages": [
+      {
+        "epochs": 1,
+        "lr": 0.001,
+        "name": "emb_warmup",
+        "trainable": "sid_embeddings",
+        "warmup_ratio": 0.05,
+        "weight_decay": 0.0
+      },
+      {
+        "embedding_lr": null,
+        "epochs": 4,
+        "lr": 0.0001,
+        "name": "full_sft",
+        "save_every_epoch": false,
+        "trainable": "all",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.01
+      }
+    ],
+    "train": {
+      "cpu": false,
+      "eval_batch_size": 128,
+      "eval_every": 500,
+      "eval_samples": 2000,
+      "grad_accum_steps": 4,
+      "log_every": 20,
+      "max_grad_norm": 1.0,
+      "mixed_precision": "bf16",
+      "per_device_batch_size": 64
+    }
+  },
+  "history_length_histogram": {
+    "test": {
+      "10": 1563,
+      "11": 1158,
+      "12": 891,
+      "13": 727,
+      "14": 525,
+      "15": 485,
+      "16": 369,
+      "17": 309,
+      "18": 269,
+      "19": 213,
+      "20": 1596,
+      "4": 17365,
+      "5": 9993,
+      "6": 6204,
+      "7": 4263,
+      "8": 2907,
+      "9": 2148
+    },
+    "train": {
+      "1": 50985,
+      "10": 5384,
+      "11": 4493,
+      "12": 3766,
+      "13": 3241,
+      "14": 2756,
+      "15": 2387,
+      "16": 2078,
+      "17": 1809,
+      "18": 1596,
+      "19": 1402,
+      "2": 50985,
+      "20": 16371,
+      "3": 33620,
+      "4": 23627,
+      "5": 17423,
+      "6": 13160,
+      "7": 10253,
+      "8": 8105,
+      "9": 6542
+    },
+    "val": {
+      "10": 1158,
+      "11": 891,
+      "12": 727,
+      "13": 525,
+      "14": 485,
+      "15": 369,
+      "16": 309,
+      "17": 269,
+      "18": 213,
+      "19": 194,
+      "20": 1402,
+      "3": 17365,
+      "4": 9993,
+      "5": 6204,
+      "6": 4263,
+      "7": 2907,
+      "8": 2148,
+      "9": 1563
+    }
+  },
+  "max_history": 20,
+  "n_interactions": 412938,
+  "n_samples": {
+    "test": 50985,
+    "train": 259983,
+    "val": 50985
+  },
+  "n_users": 50985
+}

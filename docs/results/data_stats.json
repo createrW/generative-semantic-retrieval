@@ -1,0 +1,64 @@
+{
+  "category_coverage": 0.973497891438078,
+  "config": {
+    "data_dir": "data",
+    "dataset": {
+      "category": "Industrial_and_Scientific",
+      "meta_file": "raw/meta_categories/meta_Industrial_and_Scientific.jsonl",
+      "official_split_files": [
+        "benchmark/5core/last_out/Industrial_and_Scientific.train.csv",
+        "benchmark/5core/last_out/Industrial_and_Scientific.valid.csv",
+        "benchmark/5core/last_out/Industrial_and_Scientific.test.csv"
+      ],
+      "ratings_file": "benchmark/5core/rating_only/Industrial_and_Scientific.csv",
+      "repo_id": "McAuley-Lab/Amazon-Reviews-2023"
+    },
+    "images": {
+      "backoff_s": 1.5,
+      "concurrency": 24,
+      "jpeg_quality": 90,
+      "limit": null,
+      "max_side": 448,
+      "retries": 3,
+      "timeout_s": 30,
+      "user_agent": "Mozilla/5.0 (research data loader)"
+    },
+    "output_dir": "outputs",
+    "preprocess": {
+      "drop_items_without_title": true,
+      "max_history": 20,
+      "min_seq_len": 4,
+      "text_max_chars": 600
+    },
+    "seed": 42
+  },
+  "density": 0.00031335186477038775,
+  "image_url_coverage": 1.0,
+  "item_count_max": 2133,
+  "item_count_mean": 15.976244825318219,
+  "item_count_median": 9.0,
+  "item_count_min": 5,
+  "item_count_p99": 120.0,
+  "n_cold_items": 94,
+  "n_interactions": 412938,
+  "n_interactions_dropped": 9,
+  "n_items": 25847,
+  "n_items_dropped_no_title": 1,
+  "n_test_targets_cold": 332,
+  "n_train_samples": 259983,
+  "n_users": 50985,
+  "n_val_targets_cold": 210,
+  "seq_len_max": 204,
+  "seq_len_mean": 8.099205648720211,
+  "seq_len_median": 6.0,
+  "seq_len_min": 5,
+  "store_coverage": 0.9989553913413549,
+  "title_coverage": 1.0,
+  "ts_max": 1692994801401,
+  "ts_min": 994249707000,
+  "user_len_max": 204,
+  "user_len_mean": 8.099205648720211,
+  "user_len_median": 6.0,
+  "user_len_min": 5,
+  "user_len_p99": 31.0
+}

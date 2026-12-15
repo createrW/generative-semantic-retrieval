@@ -1,0 +1,51 @@
+# CPU smoke test on the tiny fixture model (run with data_dir=<synthetic data> output_dir=<tmp>).
+seed: 42
+data_dir: data
+output_dir: outputs/sft/smoke
+resume: true
+model:
+  name: tiny
+  tiny: true
+  sid_init: gaussian
+  gradient_checkpointing: false
+data:
+  max_history: 4
+  prompt_style: plain
+  num_workers: 0
+  max_train_samples: 256
+train:
+  cpu: true
+  mixed_precision: "no"
+  per_device_batch_size: 16
+  grad_accum_steps: 1
+  max_grad_norm: 1.0
+  log_every: 4
+  eval_every: 10
+  eval_samples: 64
+  eval_batch_size: 32
+  length_bucketing: true         # batches of similar length in random order: padding 1.8x -> 1.0x of the real tokens
+  bucket_chunk_batches: 100      # shuffle window, in batches
+  checkpoint_every_epoch: true   # ckpt_<stage>/ after every epoch but the last; a killed run resumes at the next epoch
+  checkpoint_optimizer: true     # also keep the AdamW state (12 GB for full SFT) -> exact resume
+  resume_ramp_steps: 50          # LR ramp after a resume WITHOUT optimizer state
+stages:
+  - name: emb_warmup
+    trainable: sid_embeddings
+    epochs: 1
+    lr: 1.0e-2
+    weight_decay: 0.0
+    warmup_ratio: 0.1
+  - name: full_sft
+    trainable: all
+    epochs: 2
+    lr: 3.0e-3
+    embedding_lr: null
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    save_every_epoch: true
+diagnose:
+  model_dir: ${output_dir}/last
+  split: val
+  max_samples: 64
+  batch_size: 32
+  out_dir: ${output_dir}/diagnostics

@@ -1,0 +1,8 @@
+# Ablation: stage 1 only (4 epochs of SID-embedding warm-up).
+# Note: its stage 0 has 4 epochs, the final recipe's has 1, so the stage fingerprints differ and
+# run_pipeline.sh reuses nothing (it says so); the line is kept so a matching config reuses it.
+RUN=warmup_only
+CONFIG=configs/sft_warmup_only.yaml
+EVAL_SPLITS=val test
+REUSE_STAGES_FROM=outputs/sft/warmup_full
+SELECT_CHECKPOINT=epochs

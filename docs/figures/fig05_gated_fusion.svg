@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 722" width="1000" height="722" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="门控融合：文本和图像 1152 维向量分别投影到 256 维，门 g 逐维决定图像残差的权重，输出归一化的融合向量；三个损失和训练期可靠性估计约束它"><title>图 5 可靠性门控残差融合</title><defs><marker id="ah2E7D5B" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2E7D5B"/></marker><marker id="ah2F6DB5" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2F6DB5"/></marker><marker id="ahB8741A" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8741A"/></marker></defs><rect width="1000" height="722" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 5 可靠性门控残差融合</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">文本做主干，图像只贡献 (h_v − h_t) 的一部分，贡献多少由逐维门 g 决定；可靠性只在训练时出现</text>
+<rect x="20.0" y="90.0" width="150.0" height="64.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="95.0" y="110.3" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">文本向量 x_t</text>
+<text x="95.0" y="127.2" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">[B, 1152]</text>
+<text x="95.0" y="143.4" font-size="11.5" fill="#59636E" text-anchor="middle">SigLIP2 text</text>
+<rect x="20.0" y="250.0" width="150.0" height="64.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="95.0" y="270.3" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">图像向量 x_v</text>
+<text x="95.0" y="287.2" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">[B, 1152]</text>
+<text x="95.0" y="303.4" font-size="11.5" fill="#59636E" text-anchor="middle">SigLIP2 image</text>
+<rect x="20.0" y="330.0" width="150.0" height="64.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="95.0" y="350.3" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">图像存在标志 m</text>
+<text x="95.0" y="367.2" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">m ∈ {0, 1}</text>
+<text x="95.0" y="383.4" font-size="11.5" fill="#59636E" text-anchor="middle">25,845 / 25,847 有图</text>
+<rect x="215.0" y="90.0" width="190.0" height="64.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="310.0" y="110.3" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">文本投影 proj_t</text>
+<text x="310.0" y="127.7" font-size="11.5" fill="#1F2328" text-anchor="middle">normalize(Wx + MLP(Wx))</text>
+<text x="310.0" y="143.5" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">h_t [B, 256]</text>
+<rect x="215.0" y="250.0" width="190.0" height="64.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="310.0" y="270.3" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">图像投影 proj_v</text>
+<text x="310.0" y="287.7" font-size="11.5" fill="#1F2328" text-anchor="middle">normalize(Wx + MLP(Wx))</text>
+<text x="310.0" y="303.5" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">h_v [B, 256]</text>
+<path d="M170.0,122.0 L215.0,122.0" fill="none" stroke="#2F6DB5" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2F6DB5)"/>
+<path d="M170.0,282.0 L215.0,282.0" fill="none" stroke="#2F6DB5" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2F6DB5)"/>
+<rect x="455.0" y="150.0" width="235.0" height="148.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="572.5" y="179.7" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">门网络 gate_mlp</text>
+<text x="572.5" y="197.1" font-size="11.5" fill="#1F2328" text-anchor="middle">输入 u = [ h_t, h_v, h_t ⊙ h_v,</text>
+<text x="572.5" y="213.4" font-size="11.5" fill="#1F2328" text-anchor="middle">|h_t − h_v|, cos(x_t, x_v) ]</text>
+<text x="572.5" y="229.2" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">u: [B, 4·256 + 1 = 1025]</text>
+<text x="572.5" y="245.4" font-size="11.5" fill="#1F2328" text-anchor="middle">MLP 1025 → 256 → 256 + sigmoid</text>
+<text x="572.5" y="261.7" font-size="11.5" fill="#59636E" text-anchor="middle">偏置初始化为 logit(ρ̄)，起步 g ≈ ρ̄</text>
+<text x="572.5" y="278.0" font-size="11.5" fill="#59636E" text-anchor="middle">≈ 0.51</text>
+<path d="M405.0,122.0 L430.0,122.0 L430.0,200.0 L455.0,200.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<path d="M405.0,282.0 L430.0,282.0 L430.0,255.0 L455.0,255.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="455.0" y="332.0" width="235.0" height="62.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="572.5" y="351.3" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">门 g</text>
+<text x="572.5" y="368.2" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">g ∈ (0, 1)^256 [B, 256]</text>
+<text x="572.5" y="384.4" font-size="11.5" fill="#59636E" text-anchor="middle">每一维一个权重，不是一个标量</text>
+<path d="M572.5,298.0 L572.5,332.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="735.0" y="215.0" width="245.0" height="104.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="857.5" y="246.8" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">残差融合</text>
+<text x="857.5" y="264.2" font-size="11.5" fill="#1F2328" text-anchor="middle" font-weight="700">z = h_t + m · g ⊙ (h_v − h_t)</text>
+<text x="857.5" y="280.5" font-size="11.5" fill="#1F2328" text-anchor="middle">m = 0（缺图）→ z = h_t</text>
+<text x="857.5" y="296.9" font-size="11.5" fill="#1F2328" text-anchor="middle">g → 0 → 只用文本；g → 1 → 只用图像</text>
+<path d="M690.0,224.0 L712.0,224.0 L712.0,255.0 L735.0,255.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<path d="M310.0,90.0 L310.0,78.0 L846.0,78.0 L846.0,215.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<text x="630.0" y="72.0" font-size="10.5" fill="#59636E" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">h_t 作为主干直接送入</text>
+<path d="M690.0,363.0 L712.0,363.0 L712.0,292.0 L735.0,292.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="735.0" y="354.0" width="245.0" height="62.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="857.5" y="373.3" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">e = normalize(z)</text>
+<text x="857.5" y="390.2" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">e [B, 256]，L2 范数 = 1</text>
+<text x="857.5" y="406.4" font-size="11.5" fill="#59636E" text-anchor="middle">→ 图 8：中心化 + RMS → RQ-VAE</text>
+<path d="M857.5,319.0 L857.5,354.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<path d="M95.0,394.0 L95.0,428.0 L992.0,428.0 L992.0,267.0 L980.0,267.0" fill="none" stroke="#2F6DB5" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2F6DB5)"/>
+<text x="560.0" y="421.0" font-size="10.5" fill="#59636E" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">m：缺图时 m = 0，图像分支不起作用</text>
+<rect x="15.0" y="440.0" width="970.0" height="178.0" rx="10" fill="#FFFFFF" stroke="#B03A5B" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="459.0" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">训练期三个损失（推理时不存在）</text>
+<rect x="30.0" y="462.0" width="300.0" height="126.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="38.0" y="488.8" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">① 行为对比 L_beh</text>
+<text x="38.0" y="505.7" font-size="11.0" fill="#8E2A46" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">作用于 e、h_t、h_v</text>
+<text x="38.0" y="521.9" font-size="11.5" fill="#1F2328" text-anchor="start">正样本：训练序列里 3 步窗口内共现的两个商品</text>
+<text x="38.0" y="538.2" font-size="11.5" fill="#1F2328" text-anchor="start">对 e 做对称 InfoNCE（温度 0.07，logQ 修正）</text>
+<text x="38.0" y="554.5" font-size="11.5" fill="#1F2328" text-anchor="start">+ 0.5 × 单模态 h_t、h_v 两项的平均，防止图像分支</text>
+<text x="38.0" y="570.9" font-size="11.5" fill="#1F2328" text-anchor="start">偷懒</text>
+<rect x="345.0" y="462.0" width="300.0" height="126.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="353.0" y="497.0" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">② 图文对齐 L_align</text>
+<text x="353.0" y="513.9" font-size="11.0" fill="#8E2A46" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">作用于 h_t、h_v</text>
+<text x="353.0" y="530.0" font-size="11.5" fill="#1F2328" text-anchor="start">同一商品的 h_t 与 h_v 互为正样本</text>
+<text x="353.0" y="546.4" font-size="11.5" fill="#1F2328" text-anchor="start">批内其他商品当负样本（InfoNCE，权重 0.2）</text>
+<text x="353.0" y="562.7" font-size="11.5" fill="#1F2328" text-anchor="start">让两个投影落在同一语义空间，门才有意义</text>
+<rect x="660.0" y="462.0" width="310.0" height="126.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="668.0" y="497.0" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">③ 门强度约束 L_gate</text>
+<text x="668.0" y="513.9" font-size="11.0" fill="#8E2A46" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">作用于 g</text>
+<text x="668.0" y="530.0" font-size="11.5" fill="#1F2328" text-anchor="start">(mean_d g − ρ)²，权重 1.0，只对有图商品</text>
+<text x="668.0" y="546.4" font-size="11.5" fill="#1F2328" text-anchor="start">把平均门强度拉向该商品的图像可靠性 ρ</text>
+<text x="668.0" y="562.7" font-size="11.5" fill="#1F2328" text-anchor="start">ρ 高 → 多用图像；ρ 低 → 少用</text>
+<rect x="15.0" y="634.0" width="970.0" height="70.0" rx="10" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="28.0" y="655.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700">可靠性 ρ（本项目自己的设计，只用训练交互，推理不需要行为数据）：</text>
+<text x="28.0" y="675.0" font-size="11.5" fill="#1F2328" text-anchor="start">训练行为图的邻居里，图像 / 文本各自把邻居排在随机商品前面的概率 → AUC_v、AUC_t；ρ̂ = a_v / (a_v + a_t)，a = max(AUC − 0.5, 0)，</text>
+<text x="28.0" y="693.0" font-size="11.5" fill="#1F2328" text-anchor="start">再按图像邻居数 n 向全局均值收缩 ρ = (n·ρ̂ + κ·ρ̄)/(n + κ)，κ = 10，窗口 3，每个商品最多 50 个邻居。</text>
+<path d="M820.0,634.0 L820.0,588.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<text x="832.0" y="616.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">ρ</text></svg>

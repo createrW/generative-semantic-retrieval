@@ -1,0 +1,31 @@
+# Runtime + dev dependencies for genrec (loose pins; exact versions are frozen
+# into requirements.lock after a verified local install — use the lock on cloud).
+torch>=2.5
+torchvision>=0.20
+transformers>=4.49
+accelerate>=1.0
+peft>=0.13
+tokenizers
+huggingface_hub
+safetensors
+sentencepiece
+protobuf
+numpy
+scipy
+pandas
+pyarrow
+scikit-learn
+pillow
+aiohttp
+tqdm
+omegaconf
+pyyaml
+fastapi
+uvicorn[standard]
+httpx
+pydantic>=2
+matplotlib
+pytest
+pytest-asyncio
+ruff
+markdown

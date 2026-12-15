@@ -1,0 +1,33 @@
+{
+  "HR@1": 0.008061194468961459,
+  "HR@10": 0.04401294498381877,
+  "HR@20": 0.06649014416004707,
+  "HR@5": 0.028322055506521525,
+  "HR@50": 0.1084632735118172,
+  "K": 50,
+  "NDCG@1": 0.008061194468961459,
+  "NDCG@10": 0.023331976016931908,
+  "NDCG@20": 0.029001459215213934,
+  "NDCG@5": 0.018285743430882354,
+  "NDCG@50": 0.037287504847312754,
+  "candidates": "outputs/candidates/scratch_small/val.parquet",
+  "config": {
+    "batch_size": 256,
+    "data_dir": "data",
+    "device": "auto",
+    "max_samples": null,
+    "merge": false,
+    "mixed_precision": "bf16",
+    "model_dir": "outputs/sft/scratch_small/last",
+    "num_beams": 50,
+    "num_shards": 1,
+    "output_dir": "outputs/candidates/scratch_small",
+    "renormalize": false,
+    "seed": 42,
+    "shard_id": 0,
+    "split": "val"
+  },
+  "coverage": 0.8906642937284791,
+  "coverage@10": 0.6456455294618331,
+  "n_samples": 50985
+}

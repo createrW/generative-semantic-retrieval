@@ -1,0 +1,14 @@
+seed: 42
+data_dir: data
+output_dir: outputs/candidates/warmup_full
+model_dir: outputs/sft/warmup_full/last   # prompt style and max_history come from its genrec_meta.json
+device: auto
+split: test                  # val | test
+num_beams: 50                # = K candidates per user
+batch_size: 16               # KV cache is ~29 KB/token/row for Qwen2.5-1.5B bf16: B*K*T*29KB (B=16,K=50,T=130 -> ~3 GB)
+mixed_precision: bf16        # autocast on CUDA only; "no" disables
+renormalize: false           # true: renormalise log-probs over the trie-allowed codes at each step
+max_samples: null            # first N samples of the split (debugging); null = all
+num_shards: 1                # rows[shard_id::num_shards]; shards write <split>.shard<i>of<n>.parquet
+shard_id: 0
+merge: false                 # true: only merge existing shard files and evaluate

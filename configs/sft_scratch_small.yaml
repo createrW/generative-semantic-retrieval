@@ -1,0 +1,44 @@
+# Local baseline: a small decoder-only Transformer trained FROM SCRATCH on the same SID sequences
+# (TIGER-style generative retrieval, no pretrained LLM). It runs on a 6 GB laptop GPU and exercises
+# exactly the code path of the cloud recipe: dataset -> trainer -> diagnostics -> constrained beam search.
+seed: 42
+data_dir: data
+output_dir: outputs/sft/scratch_small
+resume: true
+model:
+  name: scratch-qwen2-arch-small
+  tiny: true                     # build a randomly initialised Qwen2-architecture model + byte-level tokenizer
+  tiny_arch: {hidden_size: 256, num_layers: 4, num_heads: 8, num_kv_heads: 4, intermediate_size: 1024}
+  sid_init: keep                 # every row is already random; nothing to re-initialise
+  gradient_checkpointing: false
+data:
+  max_history: 20
+  prompt_style: plain
+  system_prompt: ""              # no instruction text: a from-scratch model cannot read it (byte-level tokenizer)
+  num_workers: 2
+  max_train_samples: null
+train:
+  cpu: false
+  mixed_precision: bf16
+  per_device_batch_size: 256
+  grad_accum_steps: 1
+  max_grad_norm: 1.0
+  log_every: 100
+  eval_every: 1000
+  eval_samples: 2000
+  eval_batch_size: 256
+stages:
+  - name: scratch
+    trainable: all
+    epochs: 12                   # about 25 min alone on an RTX 3060 (8 optimizer steps per second at batch 256)
+    lr: 1.0e-3
+    embedding_lr: null
+    weight_decay: 0.01
+    warmup_ratio: 0.03
+    save_every_epoch: false
+diagnose:
+  model_dir: ${output_dir}/last
+  split: val
+  max_samples: 5000
+  batch_size: 256
+  out_dir: ${output_dir}/diagnostics

@@ -1,0 +1,35 @@
+{
+  "text_only": {
+    "overrides": "variant=text_only",
+    "best_epoch": 15,
+    "epochs_run": 22,
+    "val_HR@50": 0.1282141806413651,
+    "val_HR@10": 0.058605472197705205,
+    "val_NDCG@50": 0.04751144146980384,
+    "rho_bar": 0.5103555917739868,
+    "n_pairs": 581746,
+    "seconds": 84.3
+  },
+  "image_only": {
+    "overrides": "variant=image_only",
+    "best_epoch": 27,
+    "epochs_run": 34,
+    "val_HR@50": 0.12362459546925567,
+    "val_HR@10": 0.054643522604687654,
+    "val_NDCG@50": 0.04462824115473835,
+    "rho_bar": 0.5103555917739868,
+    "n_pairs": 581746,
+    "seconds": 139.7
+  },
+  "mean": {
+    "overrides": "variant=mean",
+    "best_epoch": 35,
+    "epochs_run": 40,
+    "val_HR@50": 0.1310385407472786,
+    "val_HR@10": 0.05991958419142885,
+    "val_NDCG@50": 0.04827846023248657,
+    "rho_bar": 0.5103555917739868,
+    "n_pairs": 581746,
+    "seconds": 604.6
+  }
+}

@@ -1,0 +1,10 @@
+# Longer naive baseline (sid_init keep, no warm-up, seed 42), validation only, added on 2026-12-04 at the
+# user's request: every 4-epoch naive run was still rising at its last epoch, so where does it peak?
+# 6 epochs (the linear LR schedule stretches over the longer run). Validation of every epoch and the
+# validation-selected epoch; test is NOT evaluated here (a recipe chosen from these runs gets one test run).
+RUN=naive_keep_init_ep6
+CONFIG=configs/sft_naive_keep_init.yaml
+OVERRIDES=stages.0.epochs=6
+EFFECTIVE_BATCH=256
+EVAL_SPLITS=val
+SELECT_CHECKPOINT=epochs

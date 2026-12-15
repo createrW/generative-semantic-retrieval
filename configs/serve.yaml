@@ -1,0 +1,23 @@
+seed: 42
+data_dir: data
+output_dir: outputs/serve
+model_dir: outputs/sft/warmup_full/last   # prompt style and max_history come from its genrec_meta.json
+device: auto
+mixed_precision: bf16        # autocast on CUDA only; "no" disables
+serve:
+  host: 0.0.0.0
+  port: 8000
+  num_beams: 50              # k used by the near-line refresh (the default k of /v1/recall)
+  max_beams: 80              # upper bound on beams when extra ones are needed for exclude_history
+  max_k: 50
+  max_history: 20            # fallback for the cache key when the engine does not expose max_history
+  max_batch_size: 16
+  max_wait_ms: 10
+  max_queue: 256
+  request_timeout_s: 10
+  cache_ttl_s: 600
+  cache_max_entries: 100000
+  refresh_on_event: true
+  refresh_delay_ms: 50       # coalescing window: events of one user inside it cause one refresh
+  job_chunk_size: 32
+  store_dir: outputs/serve/jobs

@@ -1,0 +1,89 @@
+{
+  "config": {
+    "data": {
+      "max_history": 20,
+      "max_train_samples": null,
+      "num_workers": 2,
+      "prompt_style": "plain",
+      "system_prompt": ""
+    },
+    "data_dir": "data",
+    "diagnose": {
+      "batch_size": 256,
+      "max_samples": 5000,
+      "model_dir": "outputs/sft/scratch_small/last",
+      "out_dir": "outputs/sft/scratch_small/diagnostics",
+      "split": "val"
+    },
+    "model": {
+      "gradient_checkpointing": false,
+      "name": "scratch-qwen2-arch-small",
+      "sid_init": "keep",
+      "tiny": true,
+      "tiny_arch": {
+        "hidden_size": 256,
+        "intermediate_size": 1024,
+        "num_heads": 8,
+        "num_kv_heads": 4,
+        "num_layers": 4
+      }
+    },
+    "output_dir": "outputs/sft/scratch_small",
+    "resume": true,
+    "seed": 42,
+    "stages": [
+      {
+        "embedding_lr": null,
+        "epochs": 12,
+        "lr": 0.001,
+        "name": "scratch",
+        "save_every_epoch": false,
+        "trainable": "all",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.01
+      }
+    ],
+    "train": {
+      "cpu": false,
+      "eval_batch_size": 256,
+      "eval_every": 1000,
+      "eval_samples": 2000,
+      "grad_accum_steps": 1,
+      "log_every": 100,
+      "max_grad_norm": 1.0,
+      "mixed_precision": "bf16",
+      "per_device_batch_size": 256
+    }
+  },
+  "final_val_subset_eval": {
+    "acc_a": 0.13500000536441803,
+    "acc_all4": 0.007499999832361937,
+    "acc_b": 0.11349999904632568,
+    "acc_c": 0.6200000047683716,
+    "acc_d": 0.9990000128746033,
+    "loss": 1.9320563077926636,
+    "n": 2000
+  },
+  "n_processes": 1,
+  "n_val_subset": 2000,
+  "seconds_total": 1518.6282181739807,
+  "stages": [
+    {
+      "final_eval": {
+        "acc_a": 0.13500000536441803,
+        "acc_all4": 0.007499999832361937,
+        "acc_b": 0.11349999904632568,
+        "acc_c": 0.6200000047683716,
+        "acc_d": 0.9990000128746033,
+        "loss": 1.9320563077926636,
+        "n": 2000
+      },
+      "n_train_samples": 259983,
+      "n_trainable_params": 4199936,
+      "optimizer_steps": 12192,
+      "seconds": 1518.6282181739807,
+      "stage": "scratch",
+      "trainable": "all"
+    }
+  ]
+}

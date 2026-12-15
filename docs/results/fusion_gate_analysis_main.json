@@ -1,0 +1,24 @@
+{
+  "n_items_with_image": 25845,
+  "gate_global_mean": 0.49547871947288513,
+  "per_item_mean_gate_std_across_items": 0.0013541188091039658,
+  "per_dim_mean_gate_std_across_dims": 0.49784860014915466,
+  "within_dim_std_across_items_avg": 0.0031786416657269,
+  "dims_routed_to_image": 127,
+  "dims_total": 256,
+  "gate_percentiles_1_10_50_90_99": [
+    3.4168533943557123e-06,
+    2.7584681447478943e-05,
+    0.044099289923906326,
+    0.9999791383743286,
+    0.9999963045120239
+  ],
+  "reliability_mean": 0.5119984745979309,
+  "reliability_std": 0.16573522984981537,
+  "reliability_p10": 0.28187718987464905,
+  "reliability_p90": 0.7279725670814514,
+  "corr_item_mean_gate_vs_reliability": 0.030775152963800644,
+  "effective_image_share_mean": 0.4367797374725342,
+  "effective_image_share_std": 0.04195130616426468,
+  "corr_effective_image_share_vs_reliability": 0.05536620999606663
+}

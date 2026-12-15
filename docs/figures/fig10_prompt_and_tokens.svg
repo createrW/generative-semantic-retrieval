@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="Prompt 由 40 个固定头部 token、每个历史商品 4 个 SID token、5 个固定尾部 token 组成，目标是 4 个 SID token 加一个 eos；只有这 5 个目标位置计算损失"><title>图 10 Prompt 版式、真实 token id 与损失位置</title><defs><marker id="ah6E7781" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#6E7781"/></marker><marker id="ah6E7781s" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10,0 L0,4 L10,8 z" fill="#6E7781"/></marker></defs><rect width="1000" height="700" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 10 Prompt 版式、真实 token id 与损失位置</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">同一个 PromptBuilder 供训练、推理、服务使用；只有目标的 5 个位置算损失（plain 版式，基座模型）</text>
+<rect x="15.0" y="64.0" width="970.0" height="118.0" rx="10" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.2"/>
+<text x="27.0" y="83.0" font-size="13" fill="#3D444D" text-anchor="start" font-weight="700">文本版（示意：SID 数字为举例；换行用 \n 表示）</text>
+<text x="30.0" y="104.0" font-size="11" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">You are a recommender system. Below is a user's interaction history in chronological order, where every item is</text>
+<text x="30.0" y="120.0" font-size="11" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">written as a semantic ID. Predict the semantic ID of the next item.\n\n### History:\n</text>
+<text x="30.0" y="140.0" font-size="11" fill="#1F4E8C" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_12&gt;&lt;b_40&gt;&lt;c_7&gt;&lt;d_0&gt;&lt;a_3&gt;&lt;b_9&gt;&lt;c_70&gt;&lt;d_0&gt; … &lt;a_5&gt;&lt;b_1&gt;&lt;c_33&gt;&lt;d_0&gt;</text>
+<text x="30.0" y="156.0" font-size="11" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">\n### Next item:\n</text>
+<text x="30.0" y="172.0" font-size="11" fill="#1F5C42" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_77&gt;&lt;b_5&gt;&lt;c_201&gt;&lt;d_0&gt;&lt;|endoftext|&gt;</text>
+<text x="25.0" y="222.0" font-size="12" fill="#1F2328" text-anchor="start" font-weight="700">token 序列（每格 1 个 token）</text>
+<rect x="25.0" y="262.0" width="110.0" height="46.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="80.0" y="281.5" font-size="12" fill="#3D444D" text-anchor="middle" font-weight="700">head</text>
+<text x="80.0" y="297.5" font-size="10.5" fill="#59636E" text-anchor="middle">40 个 token</text>
+<rect x="145.0" y="262" width="28" height="46" rx="4" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="159.0" y="290.0" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">a</text>
+<rect x="175.0" y="262" width="28" height="46" rx="4" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="189.0" y="290.0" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">b</text>
+<rect x="205.0" y="262" width="28" height="46" rx="4" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="219.0" y="290.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">c</text>
+<rect x="235.0" y="262" width="28" height="46" rx="4" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="249.0" y="290.0" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">d</text>
+<rect x="273.0" y="262" width="28" height="46" rx="4" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="287.0" y="290.0" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">a</text>
+<rect x="303.0" y="262" width="28" height="46" rx="4" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="317.0" y="290.0" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">b</text>
+<rect x="333.0" y="262" width="28" height="46" rx="4" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="347.0" y="290.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">c</text>
+<rect x="363.0" y="262" width="28" height="46" rx="4" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="377.0" y="290.0" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">d</text>
+<rect x="401.0" y="262" width="28" height="46" rx="4" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="415.0" y="290.0" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">a</text>
+<rect x="431.0" y="262" width="28" height="46" rx="4" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="445.0" y="290.0" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">b</text>
+<rect x="461.0" y="262" width="28" height="46" rx="4" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="475.0" y="290.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">c</text>
+<rect x="491.0" y="262" width="28" height="46" rx="4" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="505.0" y="290.0" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">d</text>
+<text x="539.0" y="290.0" font-size="18" fill="#1F2328" text-anchor="middle">…</text>
+<rect x="557.0" y="262" width="28" height="46" rx="4" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="571.0" y="290.0" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">a</text>
+<rect x="587.0" y="262" width="28" height="46" rx="4" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="601.0" y="290.0" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">b</text>
+<rect x="617.0" y="262" width="28" height="46" rx="4" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="631.0" y="290.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">c</text>
+<rect x="647.0" y="262" width="28" height="46" rx="4" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="661.0" y="290.0" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">d</text>
+<rect x="685.0" y="262.0" width="60.0" height="46.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="715.0" y="281.5" font-size="12" fill="#3D444D" text-anchor="middle" font-weight="700">tail</text>
+<text x="715.0" y="297.5" font-size="10.5" fill="#59636E" text-anchor="middle">5 个</text>
+<rect x="759.0" y="262" width="28" height="46" rx="4" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="773.0" y="290.0" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">a</text>
+<rect x="789.0" y="262" width="28" height="46" rx="4" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="803.0" y="290.0" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">b</text>
+<rect x="819.0" y="262" width="28" height="46" rx="4" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="833.0" y="290.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">c</text>
+<rect x="849.0" y="262" width="28" height="46" rx="4" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="863.0" y="290.0" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">d</text>
+<rect x="883.0" y="262.0" width="48.0" height="46.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="907.0" y="289.0" font-size="12" fill="#3D444D" text-anchor="middle" font-weight="700">eos</text>
+<path d="M25.0,252.0 L745.0,252.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)" marker-start="url(#ah6E7781s)"/>
+<text x="385.0" y="246.0" font-size="11.5" fill="#1F2328" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">prompt：45 + 4T 个 id（T ≤ 20 → 最长 125）</text>
+<path d="M759.0,252.0 L931.0,252.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)" marker-start="url(#ah6E7781s)"/>
+<text x="845.0" y="246.0" font-size="11.5" fill="#1F2328" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">target：5 个</text>
+<text x="204.0" y="323.0" font-size="10.5" fill="#59636E" text-anchor="middle">商品 1</text>
+<text x="332.0" y="323.0" font-size="10.5" fill="#59636E" text-anchor="middle">商品 2</text>
+<text x="460.0" y="323.0" font-size="10.5" fill="#59636E" text-anchor="middle">商品 3</text>
+<text x="616.0" y="323.0" font-size="10.5" fill="#59636E" text-anchor="middle">商品 T</text>
+<text x="818.0" y="323.0" font-size="10.5" fill="#59636E" text-anchor="middle">下一个商品</text>
+<rect x="25.0" y="338.0" width="720.0" height="26.0" rx="6" fill="#F4F5F6" fill-opacity="0.9"/>
+<text x="385.0" y="355.0" font-size="12" fill="#59636E" text-anchor="middle">labels = −100（不参与损失）</text>
+<rect x="759" y="338" width="172.0" height="26" rx="5" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="845.0" y="355.0" font-size="12" fill="#8E2A46" text-anchor="middle" font-weight="700">5 个位置算交叉熵</text>
+<text x="931.0" y="382.0" font-size="11" fill="#59636E" text-anchor="end">a、b、c、d、eos 各一个预测</text>
+<rect x="15.0" y="400.0" width="640.0" height="232.0" rx="10" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="27.0" y="419.0" font-size="13" fill="#1F5C42" text-anchor="start" font-weight="700">SID 的 770 个 token：id 连续、层间不重叠</text>
+<text x="34.0" y="442.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_i&gt;</text>
+<text x="170.0" y="442.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">=  151665 + i</text>
+<text x="380.0" y="442.0" font-size="11.5" fill="#59636E" text-anchor="start">i = 0..255</text>
+<text x="500.0" y="442.0" font-size="11.5" fill="#59636E" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">151665 … 151920</text>
+<text x="34.0" y="468.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;b_i&gt;</text>
+<text x="170.0" y="468.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">=  151921 + i</text>
+<text x="380.0" y="468.0" font-size="11.5" fill="#59636E" text-anchor="start">i = 0..255</text>
+<text x="500.0" y="468.0" font-size="11.5" fill="#59636E" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">151921 … 152176</text>
+<text x="34.0" y="494.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;c_i&gt;</text>
+<text x="170.0" y="494.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">=  152177 + i</text>
+<text x="380.0" y="494.0" font-size="11.5" fill="#59636E" text-anchor="start">i = 0..255</text>
+<text x="500.0" y="494.0" font-size="11.5" fill="#59636E" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">152177 … 152432</text>
+<text x="34.0" y="520.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;d_0&gt;, &lt;d_1&gt;</text>
+<text x="170.0" y="520.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">=  152433, 152434</text>
+<text x="380.0" y="520.0" font-size="11.5" fill="#59636E" text-anchor="start">消歧 token</text>
+<text x="500.0" y="520.0" font-size="11.5" fill="#59636E" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">共 2 个</text>
+<text x="34.0" y="546.0" font-size="12" fill="#1F5C42" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;|endoftext|&gt;</text>
+<text x="170.0" y="546.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">=  151643</text>
+<text x="380.0" y="546.0" font-size="11.5" fill="#59636E" text-anchor="start">eos，原词表</text>
+<text x="500.0" y="546.0" font-size="11.5" fill="#59636E" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">旧 token</text>
+<text x="34.0" y="586.0" font-size="12" fill="#1F2328" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">例：SID (12, 40, 7, 0) → [151677, 151961, 152184, 152433]</text>
+<text x="34.0" y="608.0" font-size="11.5" fill="#59636E" text-anchor="start">每层各占一段连续 id，所以第 t 步只需取一个切片再叠前缀树掩码（图 12）。</text>
+<rect x="675.0" y="400.0" width="310.0" height="232.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="683.0" y="421.0" font-size="13" fill="#3D444D" text-anchor="start" font-weight="700">为什么这样设计</text>
+<text x="683.0" y="438.1" font-size="11.2" fill="#1F2328" text-anchor="start">• SID 用查表得到 id，不调用分词器，训练与推理逐位一</text>
+<text x="683.0" y="454.1" font-size="11.2" fill="#1F2328" text-anchor="start">致</text>
+<text x="683.0" y="470.0" font-size="11.2" fill="#1F2328" text-anchor="start">• 每个边界都是已注册的 added token，分段编码 = 整串</text>
+<text x="683.0" y="485.9" font-size="11.2" fill="#1F2328" text-anchor="start">编码</text>
+<text x="683.0" y="501.8" font-size="11.2" fill="#1F2328" text-anchor="start">• prompt 部分不算损失：模型只学「给定历史，下一个商</text>
+<text x="683.0" y="517.7" font-size="11.2" fill="#1F2328" text-anchor="start">品的 SID」</text>
+<text x="683.0" y="533.6" font-size="11.2" fill="#1F2328" text-anchor="start">• 批内左填充，目标永远在最后 5 个位置</text>
+<text x="25.0" y="660.0" font-size="11.5" fill="#59636E" text-anchor="start">head = 系统提示 + "### History:\n"，tail = "\n### Next item:\n"；Instruct 模型可改用 chatml 版式（本项目基座用 plain）。</text>
+<rect x="20" y="676" width="14" height="12" rx="3" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="39.0" y="686.0" font-size="11" fill="#59636E" text-anchor="start">a 层 token</text>
+<rect x="110.89999999999999" y="676" width="14" height="12" rx="3" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="129.9" y="686.0" font-size="11" fill="#59636E" text-anchor="start">b 层 token</text>
+<rect x="201.79999999999998" y="676" width="14" height="12" rx="3" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="220.8" y="686.0" font-size="11" fill="#59636E" text-anchor="start">c 层 token</text>
+<rect x="292.7" y="676" width="14" height="12" rx="3" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="311.7" y="686.0" font-size="11" fill="#59636E" text-anchor="start">d 层 token / 损失</text></svg>

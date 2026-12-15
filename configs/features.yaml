@@ -1,0 +1,14 @@
+seed: 42
+data_dir: data
+output_dir: outputs
+device: auto
+model:
+  name: google/siglip2-so400m-patch14-224   # 1152-d; see research/installed-library-apis.md section A
+  half: true                                # fp16 on CUDA only
+text:
+  max_length: 64                            # SigLIP2 text tower position limit; fixed padding
+  batch_size: 64
+image:
+  batch_size: 32
+  num_workers: 2                            # each worker forks the parent (model in RAM): keep low on a 7.7 GB machine
+  allow_partial_manifest: false             # true only for a deliberate partial run (limited crawl)

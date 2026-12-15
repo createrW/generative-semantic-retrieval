@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="系统总览：离线构建五个阶段产出 SID 表与微调模型，在线服务用约束 Beam Search 为每个用户生成 50 个候选交给排序模型"><title>图 1 系统总览</title><defs><marker id="ah2E7D5B" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2E7D5B"/></marker><marker id="ah6E7781" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#6E7781"/></marker><marker id="ah6E7781s" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10,0 L0,4 L10,8 z" fill="#6E7781"/></marker><marker id="ahB03A5B" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B03A5B"/></marker><marker id="ahB8741A" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8741A"/></marker></defs><rect width="1000" height="620" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 1 系统总览</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">离线把商品变成 4 个 token 的 Semantic ID 并训练 Qwen；在线把用户历史变成 50 个合法候选</text>
+<rect x="15.0" y="68.0" width="970.0" height="250.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="87.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">离线构建 (offline build)：一次性，每一步产物落盘</text>
+<rect x="25.0" y="102.0" width="150.0" height="124.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="100.0" y="120.4" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">① 数据</text>
+<text x="100.0" y="137.8" font-size="11.5" fill="#1F2328" text-anchor="middle">Amazon Reviews 2023</text>
+<text x="100.0" y="154.1" font-size="11.5" fill="#1F2328" text-anchor="middle">Industrial_and_</text>
+<text x="100.0" y="170.4" font-size="11.5" fill="#1F2328" text-anchor="middle">Scientific（5-core）</text>
+<text x="100.0" y="186.3" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">50,985 用户</text>
+<text x="100.0" y="201.9" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">25,847 商品</text>
+<text x="100.0" y="217.5" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">412,938 交互</text>
+<rect x="225.0" y="102.0" width="150.0" height="124.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="300.0" y="135.6" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">② SigLIP2 编码</text>
+<text x="300.0" y="153.0" font-size="11.5" fill="#1F2328" text-anchor="middle">so400m-patch14-224，</text>
+<text x="300.0" y="169.4" font-size="11.5" fill="#1F2328" text-anchor="middle">冻结</text>
+<text x="300.0" y="185.7" font-size="11.5" fill="#1F2328" text-anchor="middle">商品文本 + 图片</text>
+<text x="300.0" y="202.0" font-size="11.5" fill="#1F2328" text-anchor="middle">各得一个 1152-d 向量</text>
+<rect x="425.0" y="102.0" width="150.0" height="124.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="500.0" y="143.8" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">③ 门控残差融合</text>
+<text x="500.0" y="161.2" font-size="11.5" fill="#1F2328" text-anchor="middle">逐维门 g 决定用多少图像</text>
+<text x="500.0" y="177.5" font-size="11.5" fill="#1F2328" text-anchor="middle">行为对比 + 图文对齐</text>
+<text x="500.0" y="193.9" font-size="11.5" fill="#1F2328" text-anchor="middle">→ 256-d 商品向量</text>
+<rect x="625.0" y="102.0" width="150.0" height="124.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="700.0" y="135.6" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">④ SID 构建</text>
+<text x="700.0" y="153.0" font-size="11.5" fill="#1F2328" text-anchor="middle">中心化 + RMS 缩放</text>
+<text x="700.0" y="169.4" font-size="11.5" fill="#1F2328" text-anchor="middle">3 层 RQ-VAE</text>
+<text x="700.0" y="185.7" font-size="11.5" fill="#1F2328" text-anchor="middle">Sinkhorn + 消歧 token</text>
+<text x="700.0" y="202.0" font-size="11.5" fill="#1F2328" text-anchor="middle">→ 唯一 4-token SID</text>
+<rect x="825.0" y="102.0" width="150.0" height="124.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="900.0" y="135.6" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">⑤ Qwen 微调</text>
+<text x="900.0" y="153.0" font-size="11.5" fill="#1F2328" text-anchor="middle">Qwen2.5-1.5B + 770 个</text>
+<text x="900.0" y="169.4" font-size="11.5" fill="#1F2328" text-anchor="middle">新 token</text>
+<text x="900.0" y="185.7" font-size="11.5" fill="#1F2328" text-anchor="middle">SID embedding 预热</text>
+<text x="900.0" y="202.0" font-size="11.5" fill="#1F2328" text-anchor="middle">→ 全参数 SFT</text>
+<rect x="125.0" y="246.0" width="150.0" height="44.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="200.0" y="263.8" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">items / sequences</text>
+<text x="200.0" y="279.4" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">.parquet + 图片</text>
+<path d="M100.0,226.0 L100.0,268.0 L125.0,268.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M275.0,268.0 L300.0,268.0 L300.0,226.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="325.0" y="246.0" width="150.0" height="44.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="400.0" y="263.8" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">text/image_emb</text>
+<text x="400.0" y="279.4" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">[25847, 1152] × 2</text>
+<path d="M300.0,226.0 L300.0,268.0 L325.0,268.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M475.0,268.0 L500.0,268.0 L500.0,226.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="525.0" y="246.0" width="150.0" height="44.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="600.0" y="263.8" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">item_emb.npy</text>
+<text x="600.0" y="279.4" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">[25847, 256]</text>
+<path d="M500.0,226.0 L500.0,268.0 L525.0,268.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M675.0,268.0 L700.0,268.0 L700.0,226.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="725.0" y="246.0" width="150.0" height="44.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="800.0" y="263.8" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">sid.npy [25847, 4]</text>
+<text x="800.0" y="279.4" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">+ 前缀树</text>
+<path d="M700.0,226.0 L700.0,268.0 L725.0,268.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M875.0,268.0 L900.0,268.0 L900.0,226.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="15.0" y="330.0" width="970.0" height="250.0" rx="10" fill="#FFFFFF" stroke="#B03A5B" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="349.0" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">在线服务 (online serve)：FastAPI，一个进程一个模型副本</text>
+<rect x="25.0" y="390.0" width="110.0" height="70.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="80.0" y="413.7" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">请求方</text>
+<text x="80.0" y="430.6" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">user_id</text>
+<text x="80.0" y="446.2" font-size="11.0" fill="#1F4E8C" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">或 history</text>
+<rect x="185.0" y="380.0" width="200.0" height="90.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="285.0" y="404.8" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">FastAPI 三条路径</text>
+<text x="285.0" y="422.2" font-size="11.5" fill="#1F2328" text-anchor="middle">同步：微批队列，等结果</text>
+<text x="285.0" y="438.5" font-size="11.5" fill="#1F2328" text-anchor="middle">异步：202 + 轮询取结果</text>
+<text x="285.0" y="454.9" font-size="11.5" fill="#1F2328" text-anchor="middle">近线：事件 → 失效 + 后台刷新</text>
+<path d="M135.0,425.0 L185.0,425.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<text x="160.0" y="417.0" font-size="10.5" fill="#59636E" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HTTP</text>
+<rect x="440.0" y="363.0" width="535.0" height="105.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2"/>
+<text x="452.0" y="382.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">GenerativeRecallEngine</text>
+<rect x="455.0" y="394.0" width="113.0" height="62.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="511.5" y="421.5" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">查 SID 表</text>
+<text x="511.5" y="438.4" font-size="11" fill="#1F2328" text-anchor="middle">历史 → [T, 4] id</text>
+<rect x="584.0" y="394.0" width="113.0" height="62.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="640.5" y="413.7" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">拼 prompt</text>
+<text x="640.5" y="430.6" font-size="11" fill="#1F2328" text-anchor="middle">45 + 4T 个 id</text>
+<text x="640.5" y="446.2" font-size="11" fill="#1F2328" text-anchor="middle">左填充成 [B, T]</text>
+<path d="M568.0,425.0 L584.0,425.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="713.0" y="394.0" width="113.0" height="62.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="769.5" y="413.7" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">Prefill</text>
+<text x="769.5" y="430.6" font-size="11" fill="#1F2328" text-anchor="middle">Qwen 一次前向</text>
+<text x="769.5" y="446.2" font-size="11" fill="#1F2328" text-anchor="middle">得 KV cache</text>
+<path d="M697.0,425.0 L713.0,425.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="842.0" y="394.0" width="113.0" height="62.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="898.5" y="413.7" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">约束 Beam ×4</text>
+<text x="898.5" y="430.6" font-size="11" fill="#1F2328" text-anchor="middle">前缀树掩码</text>
+<text x="898.5" y="446.2" font-size="11" fill="#1F2328" text-anchor="middle">K = 50</text>
+<path d="M826.0,425.0 L842.0,425.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<path d="M385.0,425.0 L440.0,425.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<text x="412.0" y="419.0" font-size="10.5" fill="#59636E" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">history</text>
+<rect x="185.0" y="502.0" width="200.0" height="62.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="285.0" y="521.0" font-size="13" fill="#3D444D" text-anchor="middle" font-weight="700">状态存储</text>
+<text x="285.0" y="538.4" font-size="11.5" fill="#59636E" text-anchor="middle">HistoryStore：用户历史</text>
+<text x="285.0" y="554.7" font-size="11.5" fill="#59636E" text-anchor="middle">CandidateCache：LRU + TTL</text>
+<path d="M285.0,470.0 L285.0,502.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)" marker-start="url(#ah6E7781s)"/>
+<rect x="440.0" y="502.0" width="170.0" height="56.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="525.0" y="526.5" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">50 个候选</text>
+<text x="525.0" y="543.4" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">(item_id, sid, log p)</text>
+<path d="M525.0,468.0 L525.0,502.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="640.0" y="502.0" width="195.0" height="62.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="737.5" y="529.1" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">响应 / CandidateStore</text>
+<text x="737.5" y="546.5" font-size="11.5" fill="#59636E" text-anchor="middle">同步直接返回；异步写 parquet</text>
+<path d="M610.0,530.0 L640.0,533.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="865.0" y="502.0" width="110.0" height="62.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="920.0" y="529.1" font-size="13" fill="#1F4E8C" text-anchor="middle" font-weight="700">下游排序模型</text>
+<text x="920.0" y="546.5" font-size="11.5" fill="#59636E" text-anchor="middle">独立训练</text>
+<path d="M835.0,533.0 L865.0,533.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M760.0,290.0 L760.0,363.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#ah2E7D5B)"/>
+<text x="752.0" y="306.0" font-size="11" fill="#59636E" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SID 表 + 前缀树</text>
+<path d="M940.0,226.0 L940.0,363.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#ah2E7D5B)"/>
+<text x="932.0" y="296.0" font-size="11" fill="#59636E" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">模型目录</text>
+<text x="932.0" y="310.9" font-size="11" fill="#59636E" text-anchor="end" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+ 770 行 SID embedding</text>
+<rect x="20" y="594" width="14" height="12" rx="3" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="39.0" y="604.0" font-size="11" fill="#59636E" text-anchor="start">数据 / 输入</text>
+<rect x="114.41999999999999" y="594" width="14" height="12" rx="3" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="133.4" y="604.0" font-size="11" fill="#59636E" text-anchor="start">模型 / 计算</text>
+<rect x="208.83999999999997" y="594" width="14" height="12" rx="3" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="227.8" y="604.0" font-size="11" fill="#59636E" text-anchor="start">产物 (落盘)</text>
+<rect x="301.28" y="594" width="14" height="12" rx="3" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="320.3" y="604.0" font-size="11" fill="#59636E" text-anchor="start">在线路径</text>
+<rect x="382.28" y="594" width="14" height="12" rx="3" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.2"/>
+<text x="401.3" y="604.0" font-size="11" fill="#59636E" text-anchor="start">辅助 / 存储</text>
+<path d="M476.69999999999993,600 L498.69999999999993,600" stroke="#6E7781" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="503.7" y="604.0" font-size="11" fill="#59636E" text-anchor="start">离线产物被在线加载</text></svg>

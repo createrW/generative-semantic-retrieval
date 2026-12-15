@@ -1,0 +1,99 @@
+/* Print stylesheet for docs/DESIGN.pdf (embedded inline by scripts/docs/build_pdf.py). */
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+:root {
+  --fg: #1f2933; --muted: #607080; --accent: #1f5fae; --line: #d3dae3;
+  --code-bg: #f4f6f9; --quote-bg: #f0f6ff; --th-bg: #eaf0f8;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Source Han Sans SC", sans-serif;
+  font-size: 10.5pt; line-height: 1.75; color: var(--fg); margin: 0;
+  overflow-wrap: anywhere; word-break: normal; line-break: strict;
+}
+
+/* ---- title block + TOC ---- */
+.title-block { padding: 38mm 0 10mm; border-bottom: 3px solid var(--accent); margin-bottom: 8mm; }
+.doc-title { font-size: 25pt; line-height: 1.3; margin: 0 0 4mm; color: var(--accent); border: 0; padding: 0; }
+.doc-meta { color: var(--muted); margin: 0; font-size: 10.5pt; }
+.toc { page-break-after: always; break-after: page; }
+.toc-title { margin-top: 0; font-size: 16pt; border: 0; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; line-height: 1.55; }
+.toc a { color: var(--fg); text-decoration: none; }
+.toc-l2 { margin-top: 2.2mm !important; font-weight: 700; }
+.toc-l3 { padding-left: 6mm; }
+.toc-l4 { padding-left: 12mm; font-size: 9.5pt; color: var(--muted); }
+
+/* ---- headings ---- */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.35; margin: 1.4em 0 0.5em; color: #14233a;
+  break-after: avoid-page; page-break-after: avoid; break-inside: avoid;
+}
+h2 { font-size: 17pt; border-bottom: 1.5px solid var(--line); padding-bottom: 2mm; margin-top: 1.8em; }
+h3 { font-size: 13.5pt; color: var(--accent); }
+h4 { font-size: 11.5pt; }
+h5, h6 { font-size: 10.5pt; color: var(--muted); }
+p { margin: 0.55em 0; orphans: 3; widows: 3; }
+a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+ul, ol { padding-left: 1.6em; margin: 0.5em 0; }
+li { margin: 0.2em 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.2em 0; }
+
+/* ---- figures ---- */
+img { max-width: 100%; max-height: 225mm; width: auto; height: auto; object-fit: contain; display: block; margin: 0.8em auto 0.3em; break-inside: avoid; page-break-inside: avoid; }
+p > img:only-child { margin-left: auto; margin-right: auto; }
+figure { margin: 1em 0; break-inside: avoid; page-break-inside: avoid; text-align: center; }
+figure img { margin: 0 auto 0.3em; }
+figcaption { color: var(--muted); font-size: 9.5pt; line-height: 1.5; }
+
+/* ---- tables: wrap long cells, never overflow ---- */
+table {
+  border-collapse: collapse; width: 100%; table-layout: auto; margin: 0.9em 0;
+  font-size: 9.3pt; line-height: 1.55;
+}
+th, td {
+  border: 1px solid var(--line); padding: 3px 6px; vertical-align: top; text-align: left;
+  overflow-wrap: anywhere; word-break: break-word; min-width: 0;
+}
+th { background: var(--th-bg); font-weight: 700; }
+thead { display: table-header-group; }   /* repeat header on each page */
+tr { break-inside: avoid; page-break-inside: avoid; }
+th:first-child, td:first-child { min-width: 5.2em; }
+tbody tr:nth-child(even) td { background: #fafbfd; }
+td code, th code { font-size: 8.6pt; }
+
+/* ---- code ---- */
+code, pre, kbd, samp {
+  font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Courier New",
+               "Noto Sans Mono CJK SC", "Noto Sans SC", "Microsoft YaHei", monospace;
+}
+code { background: var(--code-bg); border-radius: 3px; padding: 0.05em 0.3em; font-size: 0.92em; overflow-wrap: anywhere; }
+pre, .codehilite {
+  background: var(--code-bg) !important; border: 1px solid var(--line); border-radius: 4px;
+  padding: 6px 9px; margin: 0.8em 0; font-size: 8.6pt; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.codehilite pre { border: 0; padding: 0; margin: 0; background: transparent !important; }
+pre code, .codehilite code { background: transparent; padding: 0; font-size: inherit; }
+
+/* ---- quotes ---- */
+blockquote {
+  margin: 0.9em 0; padding: 0.4em 1em; background: var(--quote-bg);
+  border-left: 4px solid var(--accent); color: #2c3e55; break-inside: avoid;
+}
+blockquote p { margin: 0.35em 0; }
+blockquote > :first-child { margin-top: 0.1em; } blockquote > :last-child { margin-bottom: 0.1em; }
+
+strong { color: #101c2e; }
+.admonition { border-left: 4px solid #d69e2e; background: #fffaf0; padding: 0.4em 1em; margin: 0.9em 0; break-inside: avoid; }
+
+/* ---- page numbers (Chrome >= 131 supports @page margin boxes) ---- */
+@page {
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #607080;
+                   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+}
+@page :first { @bottom-center { content: none; } }

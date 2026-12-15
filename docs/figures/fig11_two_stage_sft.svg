@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 696" width="1000" height="696" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="词向量矩阵里 151665 至 151935 共 271 行是几乎相同的未训练填充行，所以 770 个 SID 行全部重新初始化；阶段 1 冻结骨干只训练这 770 行，阶段 2 全参数训练"><title>图 11 两阶段微调：先预热 SID 向量，再全参数 SFT</title><defs><marker id="ah6E7781" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#6E7781"/></marker><marker id="ah6E7781s" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10,0 L0,4 L10,8 z" fill="#6E7781"/></marker><marker id="ahB8741A" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8741A"/></marker></defs><rect width="1000" height="696" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 11 两阶段微调：先预热 SID 向量，再全参数 SFT</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">阶段 1 只动 770 行新词向量；阶段 2 全部放开。起点：填充行问题要先解决</text>
+<rect x="15.0" y="64.0" width="970.0" height="214.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="83.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">起点：词向量矩阵 E [152435, 1536]（输出头与它共享权重；示意，不按比例）</text>
+<rect x="30.0" y="112.0" width="520.0" height="48.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="290.0" y="139.8" font-size="11.5" fill="#3D444D" text-anchor="middle" font-weight="700">行 0 … 151664：原词表，已训练</text>
+<rect x="556.0" y="112.0" width="170.0" height="48.0" rx="7" fill="#FBEAEA" stroke="#B03A3A" stroke-width="1.3"/>
+<text x="641.0" y="132.0" font-size="11.5" fill="#8A2A2A" text-anchor="middle" font-weight="700">151665 … 151935</text>
+<text x="641.0" y="148.3" font-size="11" fill="#1F2328" text-anchor="middle">271 行填充</text>
+<rect x="736.0" y="112.0" width="150.0" height="48.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="811.0" y="132.0" font-size="11.5" fill="#1F4E8C" text-anchor="middle" font-weight="700">151936 … 152434</text>
+<text x="811.0" y="148.3" font-size="11" fill="#1F2328" text-anchor="middle">499 行新建</text>
+<rect x="556.0" y="170.0" width="170.0" height="62.0" rx="7" fill="#FBEAEA" stroke="#B03A3A" stroke-width="1.3"/>
+<text x="641.0" y="189.4" font-size="10.6" fill="#59636E" text-anchor="middle">预先存在的填充行：未训练，</text>
+<text x="641.0" y="204.5" font-size="10.6" fill="#59636E" text-anchor="middle">271 行里只有 19 种不同的行，</text>
+<text x="641.0" y="219.5" font-size="10.6" fill="#59636E" text-anchor="middle">范数约 0.42（正常行约 1.02）</text>
+<rect x="736.0" y="170.0" width="150.0" height="62.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="811.0" y="197.0" font-size="10.6" fill="#59636E" text-anchor="middle">resize_token_</text>
+<text x="811.0" y="212.0" font-size="10.6" fill="#59636E" text-anchor="middle">embeddings 新建的行</text>
+<path d="M556.0,102.0 L886.0,102.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)" marker-start="url(#ah6E7781s)"/>
+<text x="721.0" y="96.0" font-size="11.5" fill="#1F2328" text-anchor="middle" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">770 个 SID token 的行 = 151665 … 152434</text>
+<rect x="30.0" y="170.0" width="500.0" height="104.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="38.0" y="202.4" font-size="13" fill="#3D444D" text-anchor="start" font-weight="700">问题与对策</text>
+<text x="38.0" y="219.5" font-size="11.2" fill="#1F2328" text-anchor="start">不处理的话，a_0..a_255 与 b_0..b_14 这 271 个 token 一开始几乎一模一样，模型分不清它们。</text>
+<text x="38.0" y="235.4" font-size="11.2" fill="#1F2328" text-anchor="start" font-weight="700">对策：770 行全部重新初始化 = 原词表逐维均值 μ + 逐维标准差 σ · 高斯噪声（sid_init:</text>
+<text x="38.0" y="251.3" font-size="11.2" fill="#1F2328" text-anchor="start" font-weight="700">gaussian）</text>
+<rect x="15.0" y="294.0" width="470.0" height="300.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2"/>
+<text x="27.0" y="313.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">阶段 1 · emb_warmup</text>
+<rect x="35.0" y="326.0" width="430.0" height="54.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="250.0" y="357.0" font-size="12" fill="#1F2328" text-anchor="middle">可训练：只有 770 行 SID</text>
+<rect x="35.0" y="400.0" width="430.0" height="54.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="250.0" y="431.0" font-size="12" fill="#1F2328" text-anchor="middle">28 层 Transformer · 冻结</text>
+<rect x="35.0" y="474.0" width="430.0" height="54.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="250.0" y="505.0" font-size="12" fill="#1F2328" text-anchor="middle">LM head（与 embedding 共享）· 同 770 行</text>
+<path d="M250.0,380.0 L250.0,400.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)"/>
+<path d="M250.0,454.0 L250.0,474.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)"/>
+<text x="35.0" y="562.0" font-size="11.5" fill="#1F2328" text-anchor="start">lr 1e-3 · 1 epoch · weight decay 0 · warmup 5%</text>
+<text x="35.0" y="584.0" font-size="11.5" fill="#59636E" text-anchor="start">梯度钩子把其余行的梯度乘 0，所以原词表行不变</text>
+<rect x="515.0" y="294.0" width="470.0" height="300.0" rx="10" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="527.0" y="313.0" font-size="13" fill="#1F5C42" text-anchor="start" font-weight="700">阶段 2 · full_sft</text>
+<rect x="535.0" y="326.0" width="430.0" height="54.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="750.0" y="357.0" font-size="12" fill="#1F2328" text-anchor="middle">可训练：全部 152435 行</text>
+<rect x="535.0" y="400.0" width="430.0" height="54.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="750.0" y="431.0" font-size="12" fill="#1F2328" text-anchor="middle">28 层 Transformer · 可训练</text>
+<rect x="535.0" y="474.0" width="430.0" height="54.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="750.0" y="505.0" font-size="12" fill="#1F2328" text-anchor="middle">LM head（共享）· 可训练</text>
+<path d="M750.0,380.0 L750.0,400.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)"/>
+<path d="M750.0,454.0 L750.0,474.0" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah6E7781)"/>
+<text x="535.0" y="562.0" font-size="11.5" fill="#1F2328" text-anchor="start">lr 1e-4 · 4 epoch · weight decay 0.01 · warmup 3%</text>
+<text x="535.0" y="584.0" font-size="11.5" fill="#59636E" text-anchor="start">起点 = 阶段 1 的模型（SID 行已预热）；bf16，有效 batch 256</text>
+<path d="M485.0,440.0 L515.0,440.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<text x="25.0" y="622.0" font-size="11.5" fill="#1F2328" text-anchor="start">为什么分两步：骨干冻结时只有新词向量在动，先把 770 个向量放到语义上说得通的位置；再放开全部参数，让骨干学会读写 SID。</text>
+<text x="25.0" y="642.0" font-size="11.5" fill="#59636E" text-anchor="start">怎么判断预热有没有用：对比有无预热（sft_ablation_no_warmup）的目标频率、码本利用率和 teacher forcing 诊断；本图不含任何结果数字。</text>
+<rect x="20" y="666" width="14" height="12" rx="3" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.2"/>
+<text x="39.0" y="676.0" font-size="11" fill="#59636E" text-anchor="start">冻结 / 原词表</text>
+<rect x="125.42" y="666" width="14" height="12" rx="3" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="144.4" y="676.0" font-size="11" fill="#59636E" text-anchor="start">阶段 1 可训练</text>
+<rect x="230.84" y="666" width="14" height="12" rx="3" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="249.8" y="676.0" font-size="11" fill="#59636E" text-anchor="start">阶段 2 可训练</text>
+<rect x="336.26" y="666" width="14" height="12" rx="3" fill="#FBEAEA" stroke="#B03A3A" stroke-width="1.2"/>
+<text x="355.3" y="676.0" font-size="11" fill="#59636E" text-anchor="start">填充行（问题）</text>
+<rect x="450.26" y="666" width="14" height="12" rx="3" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="469.3" y="676.0" font-size="11" fill="#59636E" text-anchor="start">新建行</text></svg>

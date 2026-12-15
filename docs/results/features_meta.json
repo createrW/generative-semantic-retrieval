@@ -1,0 +1,29 @@
+{
+  "config": {
+    "data_dir": "data",
+    "device": "auto",
+    "image": {
+      "allow_partial_manifest": false,
+      "batch_size": 32,
+      "num_workers": 6
+    },
+    "model": {
+      "half": true,
+      "name": "google/siglip2-so400m-patch14-224"
+    },
+    "output_dir": "outputs",
+    "seed": 42,
+    "text": {
+      "batch_size": 64,
+      "max_length": 64
+    }
+  },
+  "dim": 1152,
+  "dtype": "float32",
+  "max_text_len": 64,
+  "model_id": "google/siglip2-so400m-patch14-224",
+  "n_image_failures": 0,
+  "n_images": 25845,
+  "n_items": 25847,
+  "text_truncated_fraction": 0.12252872673811274
+}

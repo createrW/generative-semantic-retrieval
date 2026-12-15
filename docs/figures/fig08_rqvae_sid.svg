@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" width="1000" height="764" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="SID 构建：融合向量经中心化和 RMS 缩放，编码器压到 32 维，三层 256 码的残差量化得到 (a,b,c)，同叶子冲突用 Sinkhorn 搬到空闲码或用消歧 token d=1 区分，得到唯一 4-token SID"><title>图 8 从融合向量到唯一 Semantic ID</title><defs><marker id="ah2E7D5B" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2E7D5B"/></marker><marker id="ahB03A5B" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B03A5B"/></marker><marker id="ahB8741A" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8741A"/></marker></defs><rect width="1000" height="764" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 8 从融合向量到唯一 Semantic ID</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">归一化 → 三层残差量化 → 冲突处理（Sinkhorn 搬家 + 消歧 token）→ 4 个 token；示例数字仅为举例</text>
+<rect x="15.0" y="66.0" width="970.0" height="126.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="85.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">① 归一化 + 编码</text>
+<rect x="30.0" y="96.0" width="210.0" height="80.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="135.0" y="124.3" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">融合向量 e</text>
+<text x="135.0" y="141.2" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">item_emb.npy [25847, 256]</text>
+<text x="135.0" y="157.4" font-size="11.5" fill="#59636E" text-anchor="middle">图 5 的输出</text>
+<rect x="290.0" y="96.0" width="320.0" height="80.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="450.0" y="115.8" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">中心化 + RMS 缩放</text>
+<text x="450.0" y="133.2" font-size="11.5" fill="#1F2328" text-anchor="middle" font-weight="700">x = (e − mean) / rms</text>
+<text x="450.0" y="149.5" font-size="11.5" fill="#1F2328" text-anchor="middle">mean：逐维均值 [256]，rms：一个全局标量</text>
+<text x="450.0" y="165.9" font-size="11.5" fill="#59636E" text-anchor="middle">去掉公共偏移，又不拉平各维方差</text>
+<rect x="660.0" y="96.0" width="310.0" height="80.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="815.0" y="116.5" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">RQ-VAE 编码器（MLP）</text>
+<text x="815.0" y="133.4" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">256 → 512 → 256 → 128 → 32</text>
+<text x="815.0" y="149.5" font-size="11.5" fill="#1F2328" text-anchor="middle">压到低维再量化</text>
+<text x="815.0" y="165.4" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">z [B, 32]</text>
+<path d="M240.0,136.0 L290.0,136.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<path d="M610.0,136.0 L660.0,136.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="15.0" y="206.0" width="970.0" height="150.0" rx="10" fill="#FFFFFF" stroke="#B8741A" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="270.0" y="225.0" font-size="13" fill="#8A560F" text-anchor="start" font-weight="700">② 三层残差量化：每层 256 个码字，越往后修正越细</text>
+<rect x="30.0" y="238.0" width="208.0" height="100.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="134.0" y="268.2" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">第 1 层 → a</text>
+<text x="134.0" y="285.6" font-size="11.5" fill="#1F2328" text-anchor="middle">输入 r₀ = z</text>
+<text x="134.0" y="301.4" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">码本 C₁ [256, 32]</text>
+<text x="134.0" y="317.5" font-size="11.5" fill="#1F2328" text-anchor="middle">a = argmin ‖r₀ − C₁[k]‖</text>
+<rect x="268.0" y="238.0" width="208.0" height="100.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="372.0" y="268.2" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">第 2 层 → b</text>
+<text x="372.0" y="285.6" font-size="11.5" fill="#1F2328" text-anchor="middle">输入 r₁ = r₀ − C₁[a]</text>
+<text x="372.0" y="301.4" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">码本 C₂ [256, 32]</text>
+<text x="372.0" y="317.5" font-size="11.5" fill="#1F2328" text-anchor="middle">b = argmin ‖r₁ − C₂[k]‖</text>
+<path d="M238.0,288.0 L268.0,288.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="506.0" y="238.0" width="208.0" height="100.0" rx="7" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.3"/>
+<text x="610.0" y="268.2" font-size="13" fill="#8A560F" text-anchor="middle" font-weight="700">第 3 层 → c</text>
+<text x="610.0" y="285.6" font-size="11.5" fill="#1F2328" text-anchor="middle">输入 r₂ = r₁ − C₂[b]</text>
+<text x="610.0" y="301.4" font-size="11.0" fill="#8A560F" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">码本 C₃ [256, 32]</text>
+<text x="610.0" y="317.5" font-size="11.5" fill="#1F2328" text-anchor="middle">c = argmin ‖r₂ − C₃[k]‖</text>
+<path d="M476.0,288.0 L506.0,288.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="760.0" y="238.0" width="210.0" height="100.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="865.0" y="262.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">码 (a, b, c)</text>
+<text x="865.0" y="278.1" font-size="10.3" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">codes [25847, 3]</text>
+<text x="865.0" y="293.3" font-size="10.8" fill="#59636E" text-anchor="middle">训练：Σ码字 → 解码器重建 x，损失 =</text>
+<text x="865.0" y="308.6" font-size="10.8" fill="#59636E" text-anchor="middle">重建 + 码本 + 0.25 · commit；</text>
+<text x="865.0" y="324.0" font-size="10.8" fill="#59636E" text-anchor="middle">k-means 初始化，死码重置</text>
+<path d="M714.0,288.0 L760.0,288.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M815.0,176.0 L815.0,199.0 L134.0,199.0 L134.0,238.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB8741A)"/>
+<rect x="15.0" y="370.0" width="970.0" height="354.0" rx="10" fill="#FFFFFF" stroke="#B03A5B" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="27.0" y="389.0" font-size="13" fill="#8E2A46" text-anchor="start" font-weight="700">③ 冲突处理：同一个 (a, b, c) 叶子里挤了多个商品怎么办</text>
+<rect x="30.0" y="402.0" width="290.0" height="96.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="175.0" y="429.8" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">① 找碰撞，留一个 keeper</text>
+<text x="175.0" y="447.2" font-size="11.5" fill="#1F2328" text-anchor="middle">按 (a, b, c) 分组，组内 ≥ 2 个商品就是碰撞</text>
+<text x="175.0" y="463.5" font-size="11.5" fill="#1F2328" text-anchor="middle">离叶子码字最近的商品留下（keeper），其余叫</text>
+<text x="175.0" y="479.9" font-size="11.5" fill="#1F2328" text-anchor="middle">movers</text>
+<rect x="355.0" y="402.0" width="330.0" height="96.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="520.0" y="429.8" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">② Sinkhorn 搬家（只在同一 (a, b) 前缀内）</text>
+<text x="520.0" y="447.2" font-size="11.5" fill="#1F2328" text-anchor="middle">movers → 该前缀下空闲的 c 码；熵正则最优传输</text>
+<text x="520.0" y="463.5" font-size="11.5" fill="#59636E" text-anchor="middle">log 域 Sinkhorn，ε = 0.003，100 次迭代</text>
+<text x="520.0" y="479.9" font-size="11.5" fill="#59636E" text-anchor="middle">只许搬到 4 个最近码字里，再贪心取整保证一对一</text>
+<rect x="720.0" y="402.0" width="250.0" height="96.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="845.0" y="429.8" font-size="13" fill="#8E2A46" text-anchor="middle" font-weight="700">③ 兜底：消歧 token d = 1</text>
+<text x="845.0" y="447.2" font-size="11.5" fill="#1F2328" text-anchor="middle">搬不动的与 keeper 共用叶子</text>
+<text x="845.0" y="463.5" font-size="11.5" fill="#1F2328" text-anchor="middle">靠第 4 个 token d ∈ {0, 1} 区分</text>
+<text x="845.0" y="479.9" font-size="11.5" fill="#59636E" text-anchor="middle">一个叶子最多 2 个商品</text>
+<path d="M320.0,450.0 L355.0,450.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<path d="M685.0,450.0 L720.0,450.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<text x="30.0" y="530.0" font-size="12" fill="#8E2A46" text-anchor="start" font-weight="700">举例：叶子 (a, b, c) = (12, 40, 7) 同时落进了 3 个商品（数字为示意）</text>
+<rect x="30.0" y="546.0" width="72.0" height="34.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="66.0" y="567.0" font-size="12" fill="#1F4E8C" text-anchor="middle" font-weight="700">商品 A</text>
+<rect x="122.0" y="546.0" width="360.0" height="34.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="302.0" y="566.8" font-size="11.5" fill="#1F2328" text-anchor="middle">离码字最近 → keeper，留在原地</text>
+<rect x="502.0" y="546.0" width="120.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="562.0" y="566.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">(12, 40, 7, 0)</text>
+<rect x="642.0" y="546.0" width="205.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="744.5" y="566.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_12&gt;&lt;b_40&gt;&lt;c_7&gt;&lt;d_0&gt;</text>
+<path d="M102.0,563.0 L122.0,563.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<path d="M482.0,563.0 L502.0,563.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M622.0,563.0 L642.0,563.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="30.0" y="586.0" width="72.0" height="34.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="66.0" y="607.0" font-size="12" fill="#1F4E8C" text-anchor="middle" font-weight="700">商品 B</text>
+<rect x="122.0" y="586.0" width="360.0" height="34.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="302.0" y="606.8" font-size="11.5" fill="#1F2328" text-anchor="middle">Sinkhorn 把它搬到同前缀下空闲码 c = 93</text>
+<rect x="502.0" y="586.0" width="120.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="562.0" y="606.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">(12, 40, 93, 0)</text>
+<rect x="642.0" y="586.0" width="205.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="744.5" y="606.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_12&gt;&lt;b_40&gt;&lt;c_93&gt;&lt;d_0&gt;</text>
+<path d="M102.0,603.0 L122.0,603.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<path d="M482.0,603.0 L502.0,603.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M622.0,603.0 L642.0,603.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<rect x="30.0" y="626.0" width="72.0" height="34.0" rx="7" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.3"/>
+<text x="66.0" y="647.0" font-size="12" fill="#1F4E8C" text-anchor="middle" font-weight="700">商品 C</text>
+<rect x="122.0" y="626.0" width="360.0" height="34.0" rx="7" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.3"/>
+<text x="302.0" y="646.8" font-size="11.5" fill="#1F2328" text-anchor="middle">4 个最近码字里没有空闲码 → 与 A 共用叶子</text>
+<rect x="502.0" y="626.0" width="120.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="562.0" y="646.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">(12, 40, 7, 1)</text>
+<rect x="642.0" y="626.0" width="205.0" height="34.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="744.5" y="646.6" font-size="11.0" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">&lt;a_12&gt;&lt;b_40&gt;&lt;c_7&gt;&lt;d_1&gt;</text>
+<path d="M102.0,643.0 L122.0,643.0" fill="none" stroke="#B03A5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ahB03A5B)"/>
+<path d="M482.0,643.0 L502.0,643.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<path d="M622.0,643.0 L642.0,643.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<text x="562.0" y="541.0" font-size="10.5" fill="#59636E" text-anchor="middle">SID 码 (a,b,c,d)</text>
+<text x="744.0" y="541.0" font-size="10.5" fill="#59636E" text-anchor="middle">4 个 token</text>
+<rect x="877.0" y="546.0" width="95.0" height="114.0" rx="7" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="924.5" y="592.0" font-size="13" fill="#1F5C42" text-anchor="middle" font-weight="700">sid.npy</text>
+<text x="924.5" y="608.4" font-size="10.5" fill="#1F5C42" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Noto Sans Mono, monospace">[25847,4]</text>
+<text x="924.5" y="623.8" font-size="11" fill="#59636E" text-anchor="middle">行唯一</text>
+<path d="M847.0,603.0 L877.0,603.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah2E7D5B)"/>
+<text x="30.0" y="686.0" font-size="11.5" fill="#1F2328" text-anchor="start">为什么两种办法都要：只加 d 的话，d 的取值数要等于最大碰撞组大小；只搬家的话，拥挤前缀里没有空闲码或要搬很远。</text>
+<text x="30.0" y="705.0" font-size="11.5" fill="#59636E" text-anchor="start">合起来：能搬的在语义容忍范围内搬走，剩下的用 2 值 token 收尾 → 25,847 个商品得到唯一编码；词表只多 3 × 256 + 2 = 770 个新 token。</text>
+<rect x="20" y="738" width="14" height="12" rx="3" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="39.0" y="748.0" font-size="11" fill="#59636E" text-anchor="start">产物 (落盘)</text>
+<rect x="112.44" y="738" width="14" height="12" rx="3" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="131.4" y="748.0" font-size="11" fill="#59636E" text-anchor="start">模型 / 计算</text>
+<rect x="206.85999999999999" y="738" width="14" height="12" rx="3" fill="#FBE8EE" stroke="#B03A5B" stroke-width="1.2"/>
+<text x="225.9" y="748.0" font-size="11" fill="#59636E" text-anchor="start">冲突处理</text>
+<rect x="287.86" y="738" width="14" height="12" rx="3" fill="#EAF1FB" stroke="#2F6DB5" stroke-width="1.2"/>
+<text x="306.9" y="748.0" font-size="11" fill="#59636E" text-anchor="start">商品</text></svg>

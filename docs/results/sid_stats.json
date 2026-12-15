@@ -1,0 +1,84 @@
+{
+  "config": {
+    "conflict": {
+      "num_disambig": 2,
+      "sinkhorn_eps": 0.003,
+      "sinkhorn_iters": 100,
+      "tolerance_rank": 4
+    },
+    "data_dir": "data",
+    "device": "auto",
+    "model": {
+      "beta": 0.25,
+      "codebook_size": 256,
+      "hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "kmeans_iters": 50,
+      "latent_dim": 32,
+      "num_levels": 3
+    },
+    "output_dir": "outputs",
+    "seed": 42,
+    "train": {
+      "batch_size": 1024,
+      "dead_code_reset_every": 50,
+      "epochs": 2000,
+      "eval_every": 50,
+      "grad_clip": 1.0,
+      "lr": 0.001,
+      "max_collision_rate": 0.1,
+      "warmup_epochs": 50,
+      "weight_decay": 0.0001
+    }
+  },
+  "max_group_before": 7,
+  "mean_cost_after_moved": 7.729261675303079,
+  "mean_cost_before_moved": 7.170152910410589,
+  "mean_cost_increase_moved": 0.5591087648924903,
+  "n_collision_groups_before": 1269,
+  "n_collisions_after": 0,
+  "n_disambig_1": 55,
+  "n_force_moved": 7,
+  "n_items": 25847,
+  "n_items_in_collisions_before": 2871,
+  "n_moved_sinkhorn": 1540,
+  "prefix_size_max": 41,
+  "raw": {
+    "collision_rate": 0.06198011374627616,
+    "max_group": 7,
+    "n_groups": 1269,
+    "n_items": 25847,
+    "n_items_in_groups": 2871,
+    "n_unique": 24245
+  },
+  "recon_mse": 0.5008041612662978,
+  "utilization_final": {
+    "perplexity": [
+      184.38113395546796,
+      248.04231671619095,
+      249.39929340439892,
+      1.0153342148600895
+    ],
+    "used_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "utilization_raw": {
+    "perplexity": [
+      184.38113395546796,
+      248.04231671619095,
+      248.98967063790258
+    ],
+    "used_fraction": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

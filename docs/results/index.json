@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "mtime": "2026-11-26T02:37:45",
+      "name": "data_stats.json",
+      "source": "data/processed/stats.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T02:53:15",
+      "name": "features_meta.json",
+      "source": "data/features/meta.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:22:29",
+      "name": "fusion_gated_history.json",
+      "note": "key 'history' of the source",
+      "source": "data/fusion/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:22:29",
+      "name": "fusion_gated_metrics.json",
+      "note": "key 'history' moved to fusion_gated_history.json",
+      "source": "data/fusion/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T05:08:29",
+      "name": "fusion_ablation.json",
+      "source": "data/fusion/ablation.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T05:08:05",
+      "name": "fusion_variant_concat_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/concat/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:42:10",
+      "name": "fusion_variant_gated_noreg_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/gated_noreg/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:57:18",
+      "name": "fusion_variant_image_only_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/image_only/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:52:22",
+      "name": "fusion_variant_mean_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/mean/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:59:39",
+      "name": "fusion_variant_scalar_gate_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/scalar_gate/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:54:24",
+      "name": "fusion_variant_text_only_metrics.json",
+      "note": "key 'history' dropped",
+      "source": "data/fusion/variants/text_only/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:59:36",
+      "name": "sid_stats.json",
+      "source": "data/sid/stats.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:53:55",
+      "name": "sid_train_metrics.json",
+      "source": "data/sid/train_metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T03:29:54",
+      "name": "sft_stats.json",
+      "source": "data/sft/stats.json",
+      "status": "present"
+    },
+    {
+      "mtime": null,
+      "name": "sft_<run>_summary.json",
+      "source": "outputs/sft/*/summary.json",
+      "status": "missing"
+    },
+    {
+      "mtime": "2026-11-26T04:29:33",
+      "name": "sft_scratch_small_metrics.json",
+      "source": "outputs/sft/scratch_small/metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:41:54",
+      "name": "sft_scratch_small_diagnostics.json",
+      "source": "outputs/sft/scratch_small/diagnostics/diagnostics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:41:29",
+      "name": "candidates_scratch_small_test_metrics.json",
+      "source": "outputs/candidates/scratch_small/test.metrics.json",
+      "status": "present"
+    },
+    {
+      "mtime": "2026-11-26T04:35:43",
+      "name": "candidates_scratch_small_val_metrics.json",
+      "source": "outputs/candidates/scratch_small/val.metrics.json",
+      "status": "present"
+    }
+  ],
+  "generated": "2026-11-26T05:17:00",
+  "root": "/home/zhao1/proj/gen_se"
+}

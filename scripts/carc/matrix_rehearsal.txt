@@ -1,0 +1,10 @@
+# Rehearsal for the CARC sweep (same row format as matrix.txt). NEVER a result: it trains on a small
+# subset and evaluates a truncated split; it only proves that the environment, the GPU, the memory
+# headroom at the sweep's micro-batch and the whole chain work, and it measures throughput.
+#
+#   sbatch ... --array=0 --export=ALL,MATRIX=scripts/carc/matrix_rehearsal.txt,INFER_MAX_SAMPLES=64,DIAG_SAMPLES=64 \
+#          scripts/carc/sweep.sbatch
+#
+# Row 0: the two-stage final recipe (embedding warm-up, then full-parameter training for two epochs,
+# every epoch kept) on 4,096 training samples.
+rehearsal  val  64  configs/sft_warmup_full.yaml  data.max_train_samples=4096 stages.0.epochs=1 stages.1.epochs=2 stages.1.save_every_epoch=true train.eval_samples=64 train.log_every=4 train.eval_every=32

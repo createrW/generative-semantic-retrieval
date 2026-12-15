@@ -1,0 +1,778 @@
+{
+  "best": {
+    "collision_rate": 0.06198011374627616,
+    "dead_codes_reset_total": 244,
+    "epoch": 1950,
+    "n_unique": 24245,
+    "perplexity": [
+      184.38113395546796,
+      248.04231671619095,
+      248.98967063790258
+    ],
+    "recon_mse": 0.5008041612662978,
+    "train_loss": 0.9099561530351639,
+    "used_fraction": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "config": {
+    "conflict": {
+      "num_disambig": 2,
+      "sinkhorn_eps": 0.003,
+      "sinkhorn_iters": 100,
+      "tolerance_rank": 32
+    },
+    "data_dir": "data",
+    "device": "auto",
+    "in_dim": 256,
+    "model": {
+      "beta": 0.25,
+      "codebook_size": 256,
+      "hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "kmeans_iters": 50,
+      "latent_dim": 32,
+      "num_levels": 3
+    },
+    "output_dir": "outputs",
+    "seed": 42,
+    "train": {
+      "batch_size": 1024,
+      "dead_code_reset_every": 50,
+      "epochs": 2000,
+      "eval_every": 50,
+      "grad_clip": 1.0,
+      "lr": 0.001,
+      "max_collision_rate": 0.1,
+      "warmup_epochs": 50,
+      "weight_decay": 0.0001
+    }
+  },
+  "history": [
+    {
+      "collision_rate": 0.09919913336170542,
+      "dead_codes_reset_total": 243,
+      "epoch": 50,
+      "n_unique": 23283,
+      "perplexity": [
+        66.92009554731564,
+        160.1474568609358,
+        247.13501566286916
+      ],
+      "recon_mse": 0.6723662141112242,
+      "train_loss": 0.8735510138823436,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.05404882578248926,
+      "dead_codes_reset_total": 243,
+      "epoch": 100,
+      "n_unique": 24450,
+      "perplexity": [
+        147.89205758131192,
+        245.70768572902793,
+        248.3754624155135
+      ],
+      "recon_mse": 0.592126533796687,
+      "train_loss": 0.7258574577936759,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.05845939567454637,
+      "dead_codes_reset_total": 244,
+      "epoch": 150,
+      "n_unique": 24336,
+      "perplexity": [
+        163.06394109389882,
+        247.0278531413453,
+        251.04964728583337
+      ],
+      "recon_mse": 0.5657531192797399,
+      "train_loss": 0.7180976556814634,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.05869153093202306,
+      "dead_codes_reset_total": 244,
+      "epoch": 200,
+      "n_unique": 24330,
+      "perplexity": [
+        169.96363071760555,
+        247.54615516665498,
+        252.3267086253372
+      ],
+      "recon_mse": 0.5513102370968463,
+      "train_loss": 0.7306673452945855,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.059852207219406504,
+      "dead_codes_reset_total": 244,
+      "epoch": 250,
+      "n_unique": 24300,
+      "perplexity": [
+        174.32378602161927,
+        243.85811359895192,
+        248.87487438684704
+      ],
+      "recon_mse": 0.5439526847968937,
+      "train_loss": 0.7422786440757605,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06020041010562154,
+      "dead_codes_reset_total": 244,
+      "epoch": 300,
+      "n_unique": 24291,
+      "perplexity": [
+        178.04242521664196,
+        248.06564323719053,
+        252.0454340922407
+      ],
+      "recon_mse": 0.5357245591621489,
+      "train_loss": 0.7552409351330537,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06495918288389368,
+      "dead_codes_reset_total": 244,
+      "epoch": 350,
+      "n_unique": 24168,
+      "perplexity": [
+        179.8656352661683,
+        244.7219283167326,
+        246.16560364228505
+      ],
+      "recon_mse": 0.5316020141889654,
+      "train_loss": 0.7686468255978364,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06252176268038843,
+      "dead_codes_reset_total": 244,
+      "epoch": 400,
+      "n_unique": 24231,
+      "perplexity": [
+        180.8787950517922,
+        246.1922430488136,
+        251.74595435316516
+      ],
+      "recon_mse": 0.5280777823511312,
+      "train_loss": 0.7816294367038287,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06530738577010872,
+      "dead_codes_reset_total": 244,
+      "epoch": 450,
+      "n_unique": 24159,
+      "perplexity": [
+        182.46063423308735,
+        247.1165212583645,
+        249.8004035154189
+      ],
+      "recon_mse": 0.5255873959018454,
+      "train_loss": 0.7931523565604136,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06286996556660347,
+      "dead_codes_reset_total": 244,
+      "epoch": 500,
+      "n_unique": 24222,
+      "perplexity": [
+        182.69626662384746,
+        246.42628840472617,
+        250.9147535083472
+      ],
+      "recon_mse": 0.521957937631634,
+      "train_loss": 0.8040824981377674,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06283127635702403,
+      "dead_codes_reset_total": 244,
+      "epoch": 550,
+      "n_unique": 24223,
+      "perplexity": [
+        182.88534334099032,
+        245.90871611055564,
+        250.27417457050234
+      ],
+      "recon_mse": 0.5209555673697019,
+      "train_loss": 0.8144360994375669,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06379850659651023,
+      "dead_codes_reset_total": 244,
+      "epoch": 600,
+      "n_unique": 24198,
+      "perplexity": [
+        183.3327824232198,
+        248.06655752890796,
+        249.90535046418685
+      ],
+      "recon_mse": 0.5186046028144586,
+      "train_loss": 0.8230212231782766,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.0622509382133323,
+      "dead_codes_reset_total": 244,
+      "epoch": 650,
+      "n_unique": 24238,
+      "perplexity": [
+        183.96027130195785,
+        248.39819151515107,
+        247.9762856835783
+      ],
+      "recon_mse": 0.518571125218987,
+      "train_loss": 0.8310773141109027,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.0656942778659032,
+      "dead_codes_reset_total": 244,
+      "epoch": 700,
+      "n_unique": 24149,
+      "perplexity": [
+        183.7275692354159,
+        247.53516068547697,
+        249.09699962020574
+      ],
+      "recon_mse": 0.5151708929590475,
+      "train_loss": 0.8390768700838089,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06341161450071575,
+      "dead_codes_reset_total": 244,
+      "epoch": 750,
+      "n_unique": 24208,
+      "perplexity": [
+        184.0624467272668,
+        248.30823583638454,
+        249.5137153816799
+      ],
+      "recon_mse": 0.5142245965478646,
+      "train_loss": 0.8458014047604341,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06356637133903355,
+      "dead_codes_reset_total": 244,
+      "epoch": 800,
+      "n_unique": 24204,
+      "perplexity": [
+        183.96957911433094,
+        246.75509408498016,
+        250.28247526620072
+      ],
+      "recon_mse": 0.5138439078549977,
+      "train_loss": 0.852360446865742,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06434015553062251,
+      "dead_codes_reset_total": 244,
+      "epoch": 850,
+      "n_unique": 24184,
+      "perplexity": [
+        183.77735254204143,
+        247.5170837428463,
+        245.04692694584756
+      ],
+      "recon_mse": 0.5126139196975229,
+      "train_loss": 0.8591813852695318,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06557821023716486,
+      "dead_codes_reset_total": 244,
+      "epoch": 900,
+      "n_unique": 24152,
+      "perplexity": [
+        183.7869908555458,
+        245.1000735096527,
+        246.24723926284338
+      ],
+      "recon_mse": 0.5123207847048256,
+      "train_loss": 0.8645295864343643,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06368243896777188,
+      "dead_codes_reset_total": 244,
+      "epoch": 950,
+      "n_unique": 24201,
+      "perplexity": [
+        183.95884727444593,
+        248.1997048297745,
+        249.21764196728535
+      ],
+      "recon_mse": 0.5097856638569636,
+      "train_loss": 0.869896019926438,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06310210082408016,
+      "dead_codes_reset_total": 244,
+      "epoch": 1000,
+      "n_unique": 24216,
+      "perplexity": [
+        183.7476072855173,
+        247.52422423778245,
+        249.0135618794405
+      ],
+      "recon_mse": 0.5101176439117693,
+      "train_loss": 0.874580197425989,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.0656942778659032,
+      "dead_codes_reset_total": 244,
+      "epoch": 1050,
+      "n_unique": 24149,
+      "perplexity": [
+        183.85963705617522,
+        248.31126680400615,
+        248.67544736417534
+      ],
+      "recon_mse": 0.5085873964119083,
+      "train_loss": 0.8785360709520487,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06252176268038843,
+      "dead_codes_reset_total": 244,
+      "epoch": 1100,
+      "n_unique": 24231,
+      "perplexity": [
+        183.8855941927142,
+        247.45589755255753,
+        249.63578743546284
+      ],
+      "recon_mse": 0.5074475406055345,
+      "train_loss": 0.8827789621628248,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06414670948272527,
+      "dead_codes_reset_total": 244,
+      "epoch": 1150,
+      "n_unique": 24189,
+      "perplexity": [
+        184.0944849944057,
+        248.0176437442001,
+        248.89932154746586
+      ],
+      "recon_mse": 0.507116632627215,
+      "train_loss": 0.8857228941183823,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06403064185398692,
+      "dead_codes_reset_total": 244,
+      "epoch": 1200,
+      "n_unique": 24192,
+      "perplexity": [
+        183.72912015236398,
+        246.90648116176786,
+        248.57462090869885
+      ],
+      "recon_mse": 0.5065938725473157,
+      "train_loss": 0.8895567380923491,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06205749216543506,
+      "dead_codes_reset_total": 244,
+      "epoch": 1250,
+      "n_unique": 24243,
+      "perplexity": [
+        184.03959801774198,
+        247.06158808399329,
+        249.35881839377407
+      ],
+      "recon_mse": 0.507294389520544,
+      "train_loss": 0.8915652212729821,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06488180446473478,
+      "dead_codes_reset_total": 244,
+      "epoch": 1300,
+      "n_unique": 24170,
+      "perplexity": [
+        183.9950277541657,
+        247.46876162386263,
+        248.65184665343972
+      ],
+      "recon_mse": 0.5060551918954569,
+      "train_loss": 0.8934034082522759,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06205749216543506,
+      "dead_codes_reset_total": 244,
+      "epoch": 1350,
+      "n_unique": 24243,
+      "perplexity": [
+        183.84685831526775,
+        246.27133390659665,
+        249.3966395032588
+      ],
+      "recon_mse": 0.5061099811435442,
+      "train_loss": 0.8951718760453737,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06410802027314581,
+      "dead_codes_reset_total": 244,
+      "epoch": 1400,
+      "n_unique": 24190,
+      "perplexity": [
+        184.1428720333894,
+        247.6071024378428,
+        249.57947411980632
+      ],
+      "recon_mse": 0.5052987309485869,
+      "train_loss": 0.8970570306594555,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06492049367431424,
+      "dead_codes_reset_total": 244,
+      "epoch": 1450,
+      "n_unique": 24169,
+      "perplexity": [
+        183.87503601517736,
+        248.47135714071857,
+        248.17609837594713
+      ],
+      "recon_mse": 0.5037669367304475,
+      "train_loss": 0.898664958018523,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.0633729252911363,
+      "dead_codes_reset_total": 244,
+      "epoch": 1500,
+      "n_unique": 24209,
+      "perplexity": [
+        183.79773940940612,
+        247.3493585049088,
+        248.2601757296209
+      ],
+      "recon_mse": 0.5046381712577862,
+      "train_loss": 0.900148532298895,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06507525051263202,
+      "dead_codes_reset_total": 244,
+      "epoch": 1550,
+      "n_unique": 24165,
+      "perplexity": [
+        183.97733044666248,
+        248.10653055475657,
+        248.77010600092387
+      ],
+      "recon_mse": 0.5038683188004471,
+      "train_loss": 0.9016811156272888,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06352768212945409,
+      "dead_codes_reset_total": 244,
+      "epoch": 1600,
+      "n_unique": 24205,
+      "perplexity": [
+        184.13762444070724,
+        245.65955412833526,
+        247.26001659392955
+      ],
+      "recon_mse": 0.5039862826349528,
+      "train_loss": 0.9032524007558823,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06406933106356637,
+      "dead_codes_reset_total": 244,
+      "epoch": 1650,
+      "n_unique": 24191,
+      "perplexity": [
+        183.95016195706455,
+        247.37784725340134,
+        247.1234462657949
+      ],
+      "recon_mse": 0.5037589906128794,
+      "train_loss": 0.9044368003423398,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.064727047626417,
+      "dead_codes_reset_total": 244,
+      "epoch": 1700,
+      "n_unique": 24174,
+      "perplexity": [
+        183.85591571028618,
+        244.36260227715036,
+        244.8578582471472
+      ],
+      "recon_mse": 0.5039272617545677,
+      "train_loss": 0.9050029177390612,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06434015553062251,
+      "dead_codes_reset_total": 244,
+      "epoch": 1750,
+      "n_unique": 24184,
+      "perplexity": [
+        183.83957245446976,
+        247.70412021936488,
+        248.63972420230388
+      ],
+      "recon_mse": 0.501635832865335,
+      "train_loss": 0.9064609487698628,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06259914109954734,
+      "dead_codes_reset_total": 244,
+      "epoch": 1800,
+      "n_unique": 24229,
+      "perplexity": [
+        184.08819220492416,
+        247.88399095759945,
+        248.75119868601698
+      ],
+      "recon_mse": 0.5017434632048993,
+      "train_loss": 0.9075982305178275,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06213487058459396,
+      "dead_codes_reset_total": 244,
+      "epoch": 1850,
+      "n_unique": 24241,
+      "perplexity": [
+        183.99842844749352,
+        246.4901441125631,
+        246.12249625093835
+      ],
+      "recon_mse": 0.5019907444944952,
+      "train_loss": 0.9087195743505772,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06325685766239796,
+      "dead_codes_reset_total": 244,
+      "epoch": 1900,
+      "n_unique": 24212,
+      "perplexity": [
+        184.367499577704,
+        246.82788706059796,
+        246.22237928678842
+      ],
+      "recon_mse": 0.5020178533889027,
+      "train_loss": 0.9095804899930954,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06198011374627616,
+      "dead_codes_reset_total": 244,
+      "epoch": 1950,
+      "n_unique": 24245,
+      "perplexity": [
+        184.38113395546796,
+        248.04231671619095,
+        248.98967063790258
+      ],
+      "recon_mse": 0.5008041612662978,
+      "train_loss": 0.9099561530351639,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "collision_rate": 0.06352768212945409,
+      "dead_codes_reset_total": 244,
+      "epoch": 2000,
+      "n_unique": 24205,
+      "perplexity": [
+        184.28281514919735,
+        247.49457060657102,
+        247.34284661409228
+      ],
+      "recon_mse": 0.5012429144717593,
+      "train_loss": 0.9101659894906557,
+      "used_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

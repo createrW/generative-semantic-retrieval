@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif" role="img" aria-label="前缀树约束 Beam Search：每层只允许树里存在的码，候选按累计 log 概率排序保留前 K 个，最后一层得到 K 个互不相同的商品"><title>图 12 前缀树约束 Beam Search</title><defs><marker id="ahB8741A" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8741A"/></marker><marker id="ahB8C0C8" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B8C0C8"/></marker></defs><rect width="1000" height="690" fill="#FFFFFF"/><text x="20.0" y="30.0" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">图 12 前缀树约束 Beam Search</text>
+<text x="20.0" y="50.0" font-size="12" fill="#59636E" text-anchor="start">玩具前缀树、K = 3（真实系统 25,847 个商品、K = 50）；颜色实心 = 保留的 beam，虚线灰 = 被剪掉；分数为累计 log p（示意）</text>
+<text x="55.0" y="82.0" font-size="12.5" fill="#8A560F" text-anchor="middle" font-weight="700">深度 0</text>
+<text x="55.0" y="99.0" font-size="10.5" fill="#59636E" text-anchor="middle">从根出发</text>
+<text x="255.0" y="82.0" font-size="12.5" fill="#8A560F" text-anchor="middle" font-weight="700">第 1 步 · a</text>
+<text x="255.0" y="99.0" font-size="10.5" fill="#59636E" text-anchor="middle">logits 切片 256 个 id</text>
+<text x="455.0" y="82.0" font-size="12.5" fill="#8A560F" text-anchor="middle" font-weight="700">第 2 步 · b</text>
+<text x="455.0" y="99.0" font-size="10.5" fill="#59636E" text-anchor="middle">logits 切片 256 个 id</text>
+<text x="655.0" y="82.0" font-size="12.5" fill="#8A560F" text-anchor="middle" font-weight="700">第 3 步 · c</text>
+<text x="655.0" y="99.0" font-size="10.5" fill="#59636E" text-anchor="middle">logits 切片 256 个 id</text>
+<text x="835.0" y="82.0" font-size="12.5" fill="#8A560F" text-anchor="middle" font-weight="700">第 4 步 · d</text>
+<text x="835.0" y="99.0" font-size="10.5" fill="#59636E" text-anchor="middle">logits 切片 2 个 id</text>
+<rect x="17.0" y="287.0" width="76.0" height="26.0" rx="7" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.3"/>
+<text x="55.0" y="303.6" font-size="11" fill="#1F2328" text-anchor="middle">root</text>
+<rect x="199.0" y="209.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="255.0" y="225.6" font-size="11" fill="#1F2328" text-anchor="middle">a=12 −0.4</text>
+<path d="M93.0,300.0 L199.0,222.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="199.0" y="290.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="255.0" y="306.6" font-size="11" fill="#1F2328" text-anchor="middle">a=3 −0.9</text>
+<path d="M93.0,300.0 L199.0,303.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="199.0" y="341.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="255.0" y="357.6" font-size="11" fill="#1F2328" text-anchor="middle">a=40 −1.5</text>
+<path d="M93.0,300.0 L199.0,354.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="199.0" y="379.0" width="112.0" height="26.0" rx="6" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="255.0" y="395.6" font-size="11" fill="#59636E" text-anchor="middle">a=77 −2.6</text>
+<path d="M93.0,300.0 L199.0,392.0" fill="none" stroke="#B8C0C8" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<rect x="399.0" y="179.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="455.0" y="195.6" font-size="11" fill="#1F2328" text-anchor="middle">b=40 −0.7</text>
+<path d="M311.0,222.0 L399.0,192.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="399.0" y="239.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="455.0" y="255.6" font-size="11" fill="#1F2328" text-anchor="middle">b=55 −1.6</text>
+<path d="M311.0,222.0 L399.0,252.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="399.0" y="290.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="455.0" y="306.6" font-size="11" fill="#1F2328" text-anchor="middle">b=9 −1.0</text>
+<path d="M311.0,303.0 L399.0,303.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="399.0" y="341.0" width="112.0" height="26.0" rx="6" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="455.0" y="357.6" font-size="11" fill="#59636E" text-anchor="middle">b=1 −1.9</text>
+<path d="M311.0,354.0 L399.0,354.0" fill="none" stroke="#B8C0C8" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<rect x="599.0" y="154.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="655.0" y="170.6" font-size="11" fill="#1F2328" text-anchor="middle">c=7 −0.9</text>
+<path d="M511.0,192.0 L599.0,167.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="599.0" y="205.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="655.0" y="221.6" font-size="11" fill="#1F2328" text-anchor="middle">c=93 −1.5</text>
+<path d="M511.0,192.0 L599.0,218.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="599.0" y="239.0" width="112.0" height="26.0" rx="6" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="655.0" y="255.6" font-size="11" fill="#59636E" text-anchor="middle">c=2 −1.8</text>
+<path d="M511.0,252.0 L599.0,252.0" fill="none" stroke="#B8C0C8" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<rect x="599.0" y="273.0" width="112.0" height="26.0" rx="6" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.6"/>
+<text x="655.0" y="289.6" font-size="11" fill="#1F2328" text-anchor="middle">c=70 −1.2</text>
+<path d="M511.0,303.0 L599.0,286.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="599.0" y="307.0" width="112.0" height="26.0" rx="6" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="655.0" y="323.6" font-size="11" fill="#59636E" text-anchor="middle">c=71 −2.3</text>
+<path d="M511.0,303.0 L599.0,320.0" fill="none" stroke="#B8C0C8" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<rect x="772.0" y="137.0" width="150.0" height="26.0" rx="6" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.6"/>
+<text x="847.0" y="153.6" font-size="11" fill="#1F2328" text-anchor="middle">d=0 · item 4813 −1.0</text>
+<path d="M711.0,167.0 L772.0,150.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="772.0" y="171.0" width="150.0" height="26.0" rx="6" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.6"/>
+<text x="847.0" y="187.6" font-size="11" fill="#1F2328" text-anchor="middle">d=1 · item 977 −1.4</text>
+<path d="M711.0,167.0 L772.0,184.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="772.0" y="205.0" width="150.0" height="26.0" rx="6" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="847.0" y="221.6" font-size="11" fill="#59636E" text-anchor="middle">d=0 · item 52 −1.6</text>
+<path d="M711.0,218.0 L772.0,218.0" fill="none" stroke="#B8C0C8" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<rect x="772.0" y="273.0" width="150.0" height="26.0" rx="6" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.6"/>
+<text x="847.0" y="289.6" font-size="11" fill="#1F2328" text-anchor="middle">d=0 · item 20 −1.3</text>
+<path d="M711.0,286.0 L772.0,286.0" fill="none" stroke="#B8741A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="15.0" y="422.0" width="970.0" height="60.0" rx="10" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.2"/>
+<text x="26.0" y="441.0" font-size="11.5" fill="#8A560F" text-anchor="start" font-weight="700">beam 数</text>
+<text x="255.0" y="468.0" font-size="11.5" fill="#1F2328" text-anchor="middle">候选 4 → 留 3</text>
+<text x="455.0" y="468.0" font-size="11.5" fill="#1F2328" text-anchor="middle">候选 4 → 留 3</text>
+<text x="655.0" y="468.0" font-size="11.5" fill="#1F2328" text-anchor="middle">候选 5 → 留 3</text>
+<text x="847.0" y="468.0" font-size="11.5" fill="#1F2328" text-anchor="middle">候选 4 → 留 3</text>
+<text x="55.0" y="468.0" font-size="11.5" fill="#1F2328" text-anchor="middle">1 条</text>
+<text x="25.0" y="512.0" font-size="12.5" fill="#8A560F" text-anchor="start" font-weight="700">一步里的掩码：第 3 步，前缀 (12, 40) 对应的 children[2] 这一行（256 个位置）</text>
+<rect x="30" y="526" width="940" height="22" rx="3" fill="#E4E7EA" stroke="#B8C0C8"/>
+<rect x="52.7" y="524" width="7" height="26" rx="2" fill="#2E7D5B"/>
+<rect x="368.5" y="524" width="7" height="26" rx="2" fill="#2E7D5B"/>
+<text x="59.7" y="566.0" font-size="11" fill="#1F5C42" text-anchor="start">7 → 允许（保留 logit）</text>
+<text x="371.5" y="566.0" font-size="11" fill="#1F5C42" text-anchor="middle">93 → 允许</text>
+<text x="672.6" y="542.0" font-size="11.5" fill="#59636E" text-anchor="middle">其余 254 个位置 = −1，对应 logit 置 −∞</text>
+<text x="30.0" y="592.0" font-size="11.5" fill="#1F2328" text-anchor="start">trie.children[t]：LongTensor [n_nodes_t, width_t]，条目是下一层节点号（最后一层是 item_idx），−1 表示该延续不存在；一步 = 一次张量查表。</text>
+<text x="30.0" y="612.0" font-size="11.5" fill="#59636E" text-anchor="start">每步：logprob = logit − logsumexp（全词表归一化）→ 掩码 → 加累计分 → top-K；KV cache 按存活 beam 重排。</text>
+<text x="30.0" y="632.0" font-size="11.5" fill="#1F2328" text-anchor="start">最后一层的 K 条叶子是 K 条不同路径 = K 个不同商品，所以候选合法且不重复，不需要事后过滤。</text>
+<rect x="20" y="666" width="14" height="12" rx="3" fill="#FDF1DE" stroke="#B8741A" stroke-width="1.2"/>
+<text x="39.0" y="676.0" font-size="11" fill="#59636E" text-anchor="start">保留的 beam</text>
+<rect x="122.56" y="666" width="14" height="12" rx="3" fill="#E7F4EC" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="141.6" y="676.0" font-size="11" fill="#59636E" text-anchor="start">叶子 = 商品</text>
+<rect x="216.98" y="666" width="14" height="12" rx="3" fill="#F4F5F6" stroke="#8C959F" stroke-width="1.2"/>
+<text x="236.0" y="676.0" font-size="11" fill="#59636E" text-anchor="start">被剪掉（虚线）</text></svg>

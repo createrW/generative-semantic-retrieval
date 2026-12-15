@@ -1,0 +1,37 @@
+seed: 42
+data_dir: data
+output_dir: outputs
+device: auto
+variant: gated              # gated | gated_noreg | scalar_gate | mean | concat | text_only | image_only
+graph:
+  window: 3                 # co-occurrence within this many positions
+  max_neighbors: 50         # strongest neighbours per item used for reliability
+reliability:
+  kappa: 10.0               # shrinkage strength (in neighbour-count units)
+  eps: 1.0e-6
+  chunk: 2048
+model:
+  out_dim: 256
+  proj_hidden: 512
+  gate_hidden: 256
+  dropout: 0.1
+loss:
+  temperature: 0.07
+  alpha_modality: 0.5       # weight of the two auxiliary single-modality terms (averaged)
+  beta_align: 0.2
+  lambda_gate: 1.0          # forced to 0 for gated_noreg
+  logq_correction: true
+train:
+  epochs: 40
+  batch_size: 4096          # item pairs per step
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  warmup_ratio: 0.05
+  patience: 6
+eval:
+  history_len: 20
+  decay: 0.3                # fixed once on the raw-text baseline (plateau 0.0-0.3, see fusion/ablation.json sweep); same for all variants
+  ks: [1, 5, 10, 20, 50]
+  select_metric: "HR@50"
+  chunk_users: 2048
+  sweep: false              # evaluate CLI: sweep history_len/decay on the raw-text baseline

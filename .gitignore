@@ -1,0 +1,28 @@
+# environments
+.venv/
+.env
+
+# data and run outputs (large; reproducible from scripts)
+/data/
+/outputs/
+*.tar.gz
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+/build/
+/dist/
+
+# logs
+*.log
+wandb/
+
+# Colab driver state (session names, usage log, pulled results)
+/.colab/
+
+# CARC driver state (site identifiers, SSH control socket, job records)
+/.carc/

@@ -1,0 +1,26 @@
+seed: 42
+data_dir: data
+output_dir: outputs
+device: auto
+model:
+  hidden_dims: [512, 256, 128]
+  latent_dim: 32
+  num_levels: 3
+  codebook_size: 256
+  beta: 0.25
+  kmeans_iters: 50
+train:
+  epochs: 2000
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  warmup_epochs: 50
+  eval_every: 50
+  dead_code_reset_every: 50      # epochs; 0 disables
+  max_collision_rate: 0.10       # checkpoint selection: lowest reconstruction error among evals at or below this raw collision rate
+conflict:
+  sinkhorn_eps: 0.003            # on costs centred to [-1, 1] (LC-Rec convention)
+  sinkhorn_iters: 100
+  tolerance_rank: 4              # a mover may only take a free code among its 4 nearest codewords (tight semantic tolerance; R >= 8 lets Sinkhorn resolve every conflict on this data, see docs)
+  num_disambig: 2

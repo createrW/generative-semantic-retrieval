@@ -1,0 +1,8 @@
+# MiniOneRec-like setting: lr 3e-4, effective batch 512 (validation only).
+RUN=warmup_full_lr3e-4_bs512
+CONFIG=configs/sft_warmup_full.yaml
+OVERRIDES=stages.1.lr=3.0e-4
+EFFECTIVE_BATCH=512
+EVAL_SPLITS=val
+REUSE_STAGES_FROM=outputs/sft/warmup_full
+SELECT_CHECKPOINT=epochs

@@ -1,0 +1,78 @@
+{
+  "n_items": 25847,
+  "recon_mse": 0.5008055072654104,
+  "rows": [
+    {
+      "tolerance_rank": 1,
+      "n_moved_sinkhorn": 0,
+      "n_force_moved": 333,
+      "n_disambig_1": 1269,
+      "mean_cost_before_moved": 7.27337269457429,
+      "mean_cost_after_moved": 8.002498666899427,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 2,
+      "n_moved_sinkhorn": 0,
+      "n_force_moved": 333,
+      "n_disambig_1": 1269,
+      "mean_cost_before_moved": 7.27337269457429,
+      "mean_cost_after_moved": 8.002498666899427,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 3,
+      "n_moved_sinkhorn": 1298,
+      "n_force_moved": 36,
+      "n_disambig_1": 268,
+      "mean_cost_before_moved": 7.205018888106248,
+      "mean_cost_after_moved": 7.7412968350992815,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 4,
+      "n_moved_sinkhorn": 1540,
+      "n_force_moved": 7,
+      "n_disambig_1": 55,
+      "mean_cost_before_moved": 7.170152902401842,
+      "mean_cost_after_moved": 7.7292616740431015,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 6,
+      "n_moved_sinkhorn": 1601,
+      "n_force_moved": 0,
+      "n_disambig_1": 1,
+      "mean_cost_before_moved": 7.14385265962788,
+      "mean_cost_after_moved": 7.711665907817466,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 8,
+      "n_moved_sinkhorn": 1602,
+      "n_force_moved": 0,
+      "n_disambig_1": 0,
+      "mean_cost_before_moved": 7.145388477961918,
+      "mean_cost_after_moved": 7.71342165650935,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 16,
+      "n_moved_sinkhorn": 1602,
+      "n_force_moved": 0,
+      "n_disambig_1": 0,
+      "mean_cost_before_moved": 7.145388477961918,
+      "mean_cost_after_moved": 7.71342165650935,
+      "n_unique": 25847
+    },
+    {
+      "tolerance_rank": 32,
+      "n_moved_sinkhorn": 1602,
+      "n_force_moved": 0,
+      "n_disambig_1": 0,
+      "mean_cost_before_moved": 7.145388477961918,
+      "mean_cost_after_moved": 7.71342165650935,
+      "n_unique": 25847
+    }
+  ]
+}

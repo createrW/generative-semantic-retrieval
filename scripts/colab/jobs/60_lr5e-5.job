@@ -1,0 +1,7 @@
+# Learning-rate sensitivity of the full-SFT stage (validation only; never selects the final recipe).
+RUN=warmup_full_lr5e-5
+CONFIG=configs/sft_warmup_full.yaml
+OVERRIDES=stages.1.lr=5.0e-5
+EVAL_SPLITS=val
+REUSE_STAGES_FROM=outputs/sft/warmup_full
+SELECT_CHECKPOINT=epochs

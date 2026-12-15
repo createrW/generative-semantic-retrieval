@@ -1,0 +1,53 @@
+# Final SFT recipe: SID-embedding warm-up (backbone frozen), then full-parameter SFT.
+# Single A100: per_device_batch_size 64 x grad_accum_steps 4 = effective batch 256.
+# 8 GPUs (accelerate launch --multi_gpu --num_processes 8): per_device_batch_size=32 grad_accum_steps=1.
+seed: 42
+data_dir: data
+output_dir: outputs/sft/warmup_full
+resume: true                     # skip stages whose stage_<name>/ directory is complete
+model:
+  name: Qwen/Qwen2.5-1.5B        # base checkpoint; plain prompt (no ChatML markers)
+  tiny: false
+  sid_init: gaussian             # gaussian | mean | keep; re-initialises all 770 SID rows
+  gradient_checkpointing: false
+data:
+  max_history: 20
+  prompt_style: plain            # plain (base model) | chatml (Instruct checkpoints)
+  num_workers: 4
+  max_train_samples: null
+train:
+  cpu: false
+  mixed_precision: bf16          # "no" on CPU
+  per_device_batch_size: 64
+  grad_accum_steps: 4
+  max_grad_norm: 1.0
+  log_every: 20
+  eval_every: 500                # optimizer steps; teacher-forcing eval on the fixed val subset
+  eval_samples: 2000
+  eval_batch_size: 128
+  length_bucketing: true         # batches of similar length in random order: padding 1.8x -> 1.0x of the real tokens
+  bucket_chunk_batches: 100      # shuffle window, in batches
+  checkpoint_every_epoch: true   # ckpt_<stage>/ after every epoch but the last; a killed run resumes at the next epoch
+  checkpoint_optimizer: true     # also keep the AdamW state (12 GB for full SFT) -> exact resume
+  resume_ramp_steps: 50          # LR ramp after a resume WITHOUT optimizer state
+stages:
+  - name: emb_warmup
+    trainable: sid_embeddings
+    epochs: 1
+    lr: 1.0e-3
+    weight_decay: 0.0
+    warmup_ratio: 0.05
+  - name: full_sft
+    trainable: all
+    epochs: 4
+    lr: 1.0e-4
+    embedding_lr: null           # null = same as lr
+    weight_decay: 0.01
+    warmup_ratio: 0.03
+    save_every_epoch: false      # true keeps a 6 GB fp32 checkpoint per epoch (about 36 GB per run)
+diagnose:
+  model_dir: ${output_dir}/last
+  split: val
+  max_samples: 5000
+  batch_size: 64
+  out_dir: ${output_dir}/diagnostics

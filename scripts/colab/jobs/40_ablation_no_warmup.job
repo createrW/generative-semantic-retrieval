@@ -1,0 +1,5 @@
+# Ablation: no warm-up stage, gaussian SID-embedding init.
+RUN=ablation_no_warmup
+CONFIG=configs/sft_ablation_no_warmup.yaml
+EVAL_SPLITS=val test
+SELECT_CHECKPOINT=epochs

@@ -1,0 +1,10 @@
+# Rehearsal of the whole chain with the real model on a small GPU (T4): 512 training samples,
+# 64 evaluated users.  NEVER a result: it only proves that the pipeline runs end to end.
+# Start the session with a small micro-batch, e.g. `colabctl start --per-device-batch 4`.
+RUN=rehearsal
+CONFIG=configs/sft_warmup_only.yaml
+OVERRIDES=data.max_train_samples=512 train.mixed_precision=no train.eval_samples=64 stages.0.epochs=1
+EFFECTIVE_BATCH=64
+EVAL_SPLITS=val
+INFER_MAX_SAMPLES=64
+DIAG_SAMPLES=64

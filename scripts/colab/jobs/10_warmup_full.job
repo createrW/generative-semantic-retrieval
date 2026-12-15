@@ -1,0 +1,8 @@
+# Final recipe (pre-registered before any Qwen result exists): warm-up + full SFT, lr 1e-4.
+# Test is evaluated once, here.  Weights are kept: the warm-up stage is reused by the lr variants.
+RUN=warmup_full
+CONFIG=configs/sft_warmup_full.yaml
+EFFECTIVE_BATCH=256
+EVAL_SPLITS=val test
+KEEP=last stages selected
+SELECT_CHECKPOINT=epochs

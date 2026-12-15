@@ -1,0 +1,89 @@
+{
+  "best_epoch": 27,
+  "config": {
+    "data_dir": "data",
+    "device": "auto",
+    "eval": {
+      "chunk_users": 2048,
+      "decay": 0.3,
+      "history_len": 20,
+      "ks": [
+        1,
+        5,
+        10,
+        20,
+        50
+      ],
+      "select_metric": "HR@50",
+      "sweep": false
+    },
+    "graph": {
+      "max_neighbors": 50,
+      "window": 3
+    },
+    "loss": {
+      "alpha_modality": 0.5,
+      "beta_align": 0.2,
+      "lambda_gate": 1.0,
+      "logq_correction": true,
+      "temperature": 0.07
+    },
+    "model": {
+      "dropout": 0.1,
+      "gate_hidden": 256,
+      "out_dim": 256,
+      "proj_hidden": 512
+    },
+    "output_dir": "outputs",
+    "reliability": {
+      "chunk": 2048,
+      "eps": 1e-06,
+      "kappa": 10.0
+    },
+    "seed": 42,
+    "train": {
+      "batch_size": 4096,
+      "epochs": 40,
+      "lr": 0.001,
+      "patience": 6,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01
+    },
+    "variant": "image_only"
+  },
+  "gate_stats": null,
+  "n_pairs": 581746,
+  "n_test": 50985,
+  "n_val": 50985,
+  "reliability_stats": {
+    "mean_auc_image": 0.6506544947624207,
+    "mean_auc_text": 0.6396519541740417,
+    "mean_reliability_with_image": 0.5119984745979309,
+    "rho_bar": 0.5103555917739868
+  },
+  "test": {
+    "HR@1": 0.00945376091007159,
+    "HR@10": 0.04558203393154849,
+    "HR@20": 0.06731391585760518,
+    "HR@5": 0.03010689418456409,
+    "HR@50": 0.10659998038638815,
+    "NDCG@1": 0.00945376091007159,
+    "NDCG@10": 0.024810046520274225,
+    "NDCG@20": 0.03027531511792451,
+    "NDCG@5": 0.019844953265899714,
+    "NDCG@50": 0.038025721952954776
+  },
+  "val": {
+    "HR@1": 0.011003236245954692,
+    "HR@10": 0.054898499558693734,
+    "HR@20": 0.07939590075512405,
+    "HR@5": 0.03583406884377758,
+    "HR@50": 0.12370304991664215,
+    "NDCG@1": 0.011003236245954692,
+    "NDCG@10": 0.029757480326094654,
+    "NDCG@20": 0.03591326991460933,
+    "NDCG@5": 0.02363806366153239,
+    "NDCG@50": 0.04465869076319184
+  },
+  "variant": "image_only"
+}

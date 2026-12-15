@@ -1,0 +1,89 @@
+{
+  "best_epoch": 36,
+  "config": {
+    "data_dir": "data",
+    "device": "auto",
+    "eval": {
+      "chunk_users": 2048,
+      "decay": 0.3,
+      "history_len": 20,
+      "ks": [
+        1,
+        5,
+        10,
+        20,
+        50
+      ],
+      "select_metric": "HR@50",
+      "sweep": false
+    },
+    "graph": {
+      "max_neighbors": 50,
+      "window": 3
+    },
+    "loss": {
+      "alpha_modality": 0.5,
+      "beta_align": 0.2,
+      "lambda_gate": 1.0,
+      "logq_correction": true,
+      "temperature": 0.07
+    },
+    "model": {
+      "dropout": 0.1,
+      "gate_hidden": 256,
+      "out_dim": 256,
+      "proj_hidden": 512
+    },
+    "output_dir": "outputs",
+    "reliability": {
+      "chunk": 2048,
+      "eps": 1e-06,
+      "kappa": 10.0
+    },
+    "seed": 42,
+    "train": {
+      "batch_size": 4096,
+      "epochs": 40,
+      "lr": 0.001,
+      "patience": 6,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01
+    },
+    "variant": "mean"
+  },
+  "gate_stats": null,
+  "n_pairs": 581746,
+  "n_test": 50985,
+  "n_val": 50985,
+  "reliability_stats": {
+    "mean_auc_image": 0.6506544947624207,
+    "mean_auc_text": 0.6396519541740417,
+    "mean_reliability_with_image": 0.5119984745979309,
+    "rho_bar": 0.5103555917739868
+  },
+  "test": {
+    "HR@1": 0.010061782877316858,
+    "HR@10": 0.049485142689026186,
+    "HR@20": 0.07186427380602138,
+    "HR@5": 0.03291164067863097,
+    "HR@50": 0.11258213199960773,
+    "NDCG@1": 0.010061782877316858,
+    "NDCG@10": 0.027019808175158578,
+    "NDCG@20": 0.032664758127835224,
+    "NDCG@5": 0.02167848887645992,
+    "NDCG@50": 0.0407158053858375
+  },
+  "val": {
+    "HR@1": 0.012160439344905365,
+    "HR@10": 0.059978425026968714,
+    "HR@20": 0.08488771207217809,
+    "HR@5": 0.040168677061880945,
+    "HR@50": 0.13123467686574483,
+    "NDCG@1": 0.012160439344905365,
+    "NDCG@10": 0.032869468221972266,
+    "NDCG@20": 0.03914027886227327,
+    "NDCG@5": 0.02649829844518296,
+    "NDCG@50": 0.04827817502975875
+  },
+  "variant": "mean"
+}
